@@ -1,15 +1,43 @@
 <svg width="1100" height="560" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
   <title id="title">Threatdle request flow</title>
-  <desc id="desc">Threatdle request flow showing server-controlled today, puzzle day, answer pool, and guess validation endpoints.</desc>
+  <desc id="desc">The browser asks GET /api/today for the day's opening clues, then sends its whole guess list to POST /api/guess after each guess. Both functions read today's case on the server. A finished game writes one record to Netlify Blobs. A request for another day returns 409, and a bad guess list returns 400.</desc>
   <rect width="1100" height="560" fill="#f7faf9"/>
-  <text x="52" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">Threatdle Request Flow</text>
+  <text x="40" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">Threatdle Request Flow</text>
   <g font-family="Arial" fill="#10251f">
-    <rect x="70" y="155" width="190" height="95" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/><text x="113" y="195" font-size="18" font-weight="700">Player</text><text x="113" y="222" font-size="14">Browser session</text>
-    <rect x="330" y="155" width="190" height="95" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/><text x="365" y="195" font-size="18" font-weight="700">/api/today</text><text x="365" y="222" font-size="14">Server day key</text>
-    <rect x="590" y="155" width="190" height="95" rx="10" fill="#fff4df" stroke="#d9b76f"/><text x="630" y="195" font-size="18" font-weight="700">/api/day</text><text x="630" y="222" font-size="14">Clues + summary</text>
-    <rect x="850" y="155" width="190" height="95" rx="10" fill="#f1edf8" stroke="#b1a2cf"/><text x="890" y="195" font-size="18" font-weight="700">/api/pool</text><text x="890" y="222" font-size="14">Answer choices</text>
-    <rect x="460" y="355" width="210" height="95" rx="10" fill="#edf7f0" stroke="#92bd9c"/><text x="500" y="395" font-size="18" font-weight="700">/api/guess</text><text x="500" y="422" font-size="14">Server-side validation</text>
+    <rect x="40" y="150" width="220" height="120" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/>
+    <text x="60" y="190" font-size="18" font-weight="700">Browser</text>
+    <text x="60" y="218" font-size="14">SOC Analyst or</text>
+    <text x="60" y="240" font-size="14">Threat Hunter</text>
+    <text x="60" y="262" font-size="14">Public pool.json</text>
+
+    <rect x="310" y="150" width="220" height="120" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/>
+    <text x="330" y="190" font-size="18" font-weight="700">GET /api/today</text>
+    <text x="330" y="218" font-size="14">Day in New York time</text>
+    <text x="330" y="240" font-size="14">Opening clues: 2 or 1</text>
+    <text x="330" y="262" font-size="14">Solve count, countdown</text>
+
+    <rect x="580" y="150" width="220" height="120" rx="10" fill="#fff4df" stroke="#d9b76f"/>
+    <text x="600" y="190" font-size="18" font-weight="700">Today's Case</text>
+    <text x="600" y="218" font-size="14">Culprit, clues, story</text>
+    <text x="600" y="240" font-size="14">Sent only when the</text>
+    <text x="600" y="262" font-size="14">case ends</text>
+
+    <rect x="310" y="380" width="220" height="120" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/>
+    <text x="330" y="420" font-size="18" font-weight="700">POST /api/guess</text>
+    <text x="330" y="448" font-size="14">Sends every guess</text>
+    <text x="330" y="470" font-size="14">Server replays them</text>
+    <text x="330" y="492" font-size="14">Rows + next clue</text>
+
+    <rect x="580" y="380" width="220" height="120" rx="10" fill="#f1edf8" stroke="#b1a2cf"/>
+    <text x="600" y="420" font-size="18" font-weight="700">Netlify Blobs</text>
+    <text x="600" y="448" font-size="14">One record per finish</text>
+    <text x="600" y="470" font-size="14">Count, rank, chart</text>
+
+    <rect x="850" y="380" width="220" height="120" rx="10" fill="none" stroke="#9aa5a2" stroke-dasharray="7 6"/>
+    <text x="870" y="420" font-size="18" font-weight="700" fill="#52635f">Rejected</text>
+    <text x="870" y="448" font-size="14" fill="#52635f">Other day: 409</text>
+    <text x="870" y="470" font-size="14" fill="#52635f">Bad guess list: 400</text>
   </g>
-  <g stroke="#52635f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M260 202 H330"/><path d="M520 202 H590"/><path d="M780 202 H850"/><path d="M945 250 C900 340 760 402 670 402"/><path d="M460 402 C330 390 230 315 165 250"/></g>
-  <g fill="#52635f"><polygon points="321,192 339,202 321,212"/><polygon points="581,192 599,202 581,212"/><polygon points="841,192 859,202 841,212"/><polygon points="679,391 660,403 683,411"/><polygon points="173,262 159,242 183,250"/></g>
+  <g stroke="#52635f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M260 210 H302"/><path d="M530 210 H572"/><path d="M150 270 V440 H302"/><path d="M420 380 V325 H690 V278"/><path d="M530 470 H572"/></g>
+  <g fill="#52635f"><polygon points="296,200 312,210 296,220"/><polygon points="566,200 582,210 566,220"/><polygon points="296,430 312,440 296,450"/><polygon points="680,284 690,268 700,284"/><polygon points="566,460 582,470 566,480"/></g>
 </svg>
