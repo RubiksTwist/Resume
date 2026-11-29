@@ -262,6 +262,7 @@ h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
 .ledger { margin-top: 72px; }
 .ledger__label { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 .ledger__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--gap); }
+.statement .ledger__list { grid-template-columns: repeat(3, 1fr); }
 .ledger__list a {
   display: flex; flex-direction: column; gap: 6px; height: 100%;
   padding: 16px 0 20px; border-top: 1px solid var(--line-strong); text-decoration: none;
@@ -450,7 +451,7 @@ h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
   .closing__links:nth-child(1) { grid-column: 1 / -1; }
   .closing__links:nth-child(2) { grid-column: span 6; }
   .statement__text { font-size: 48px; }
-  .ledger__list { grid-template-columns: repeat(2, 1fr); }
+  .ledger__list, .statement .ledger__list { grid-template-columns: repeat(2, 1fr); }
   .trail__track { display: none; }
   .trail { display: flex; flex-direction: column; gap: 24px; padding-left: 28px; position: relative; }
   .trail::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 0; width: 1px; background: var(--accent); opacity: .55; }
@@ -501,7 +502,7 @@ h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
   .closing__links a { min-height: 44px; }
   .statement__text { font-size: 34px; line-height: 1.12; }
   .ledger { margin-top: 48px; }
-  .ledger__list { grid-template-columns: 1fr; }
+  .ledger__list, .statement .ledger__list { grid-template-columns: 1fr; }
   .section-head { margin-bottom: 40px; }
   .trail + .trail { margin-top: 64px; }
   .trail__from { font-size: 22px; }
