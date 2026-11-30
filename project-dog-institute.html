@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://www.alexcheung.info/project-dog-institute.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Dog Institute Case Study - Alex Cheung">
-<meta property="og:description" content="An operations platform that replaced Pike13 for a Brooklyn dog-training business and cut card fees from 14.6% of sales in September 2026 to about 3%.">
+<meta property="og:description" content="An operations platform that replaced Pike13 for a business and cut card fees from 14.6% of sales in September 2026 to about 3%.">
 <meta property="og:url" content="https://www.alexcheung.info/project-dog-institute.html">
 <meta property="og:image" content="https://www.alexcheung.info/assets/projects/dog-institute-shop.png">
 <meta property="og:image:alt" content="The Dog Institute customer site listing training packages with prices and visit counts">
@@ -53,9 +53,9 @@
   <header class="case-hero" id="top">
     <div class="wrap case-hero__grid">
       <a class="btn btn--outline back" href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to work</a>
-      <p class="eyebrow">Operations platform for a dog-training business</p>
+      <p class="eyebrow">Business operations platform</p>
       <h1>The Dog Institute</h1>
-      <p class="case-hero__lead">I built the customer and staff platform that replaced Pike13 at The Dog Institute of Williamsburg, a Brooklyn dog-training business. The team runs classes, check-in, client records and payment review in it, and it sends the institute's customer emails. It carried over nine years of customer history, made Square the payment system, and cut card fees from 14.6% of sales in September 2026 to about 3%.</p>
+      <p class="case-hero__lead">I built the customer and staff platform that replaced Pike13 at The Dog Institute of Williamsburg. The team runs classes, check-in, client records and payment review in it, and it sends the institute's customer emails. It carried over nine years of customer history, made Square the payment system, and cut card fees from 14.6% of sales in September 2026 to about 3%.</p>
       <div class="case-actions">
         <a class="btn btn--solid" href="https://store.thedoginstitute.com/" target="_blank" rel="noopener">Customer site</a>
       </div>
@@ -96,7 +96,7 @@
 
       <section id="s-what-i-built">
         <h2>What I Built</h2>
-        <p>I worked with the founder and the five-person team to map how they look up customers, sell packages, take bookings and run each class day. Then I built three connected parts on PostgreSQL and Netlify Functions, with analog backups alongside the digital flows.</p>
+        <p>I worked with the founder and staff to map how they look up customers, sell packages, take bookings and run each class day. Then I built three connected parts on PostgreSQL and Netlify Functions, with analog backups alongside the digital flows.</p>
         <p>Customers use the public site to buy packages, book classes, keep their dogs' records and see their visit history. Staff use a portal built around their day at the front desk and in class. Behind both, a set of emails and scheduled jobs keeps customers, staff, Square and the ledger in step without anyone running a report.</p>
       </section>
 
@@ -181,6 +181,10 @@
             <div class="decision-card">
                 <h3>Linking Only on a Clear Match</h3>
                 <p>A returning customer's sign-in links to their Pike13 history only when exactly one record matches their verified email. Anything less certain goes to staff, who record who decided and why. Account recovery requires proof that the customer owns the email address.</p>
+            </div>
+            <div class="decision-card">
+                <h3>Role-Based Access Control</h3>
+                <p>The platform has four sign-in roles. One list in the code decides which roles open the staff tools. The server checks that list on every staff request, and the portal reads the same list to show staff screens, so the two cannot disagree.</p>
             </div>
             <div class="decision-card">
                 <h3>Reviewed Releases Only</h3>

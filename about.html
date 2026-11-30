@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>About Alex Cheung</title>
-<meta name="description" content="About Alex Cheung: work at The Dog Institute, Google via Coforge, Handshake AI, and Universal Music Group, plus education and certifications.">
+<meta name="description" content="About Alex Cheung: identity and access work at Universal Music Group, coordination on a Google authentication program, the platform built for The Dog Institute, education, and certifications.">
 <meta name="author" content="Alex Cheung">
 <meta name="theme-color" content="#dfdedb">
 <link rel="canonical" href="https://www.alexcheung.info/about.html">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="About Alex Cheung">
-<meta property="og:description" content="Coordination and analyst work, data products, education, and certifications.">
+<meta property="og:description" content="Identity and access management, project coordination, and product work.">
 <meta property="og:url" content="https://www.alexcheung.info/about.html">
 <meta property="og:image" content="https://www.alexcheung.info/images/headshot-640.jpg">
 <meta property="og:image:alt" content="Portrait of Alex Cheung">
@@ -50,15 +50,16 @@
         <a class="btn btn--outline back" href="index.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to home</a>
         <p class="hero__notice mono">About</p>
         <h1 id="about-h"><span class="line"><span>Hi, I'm Alex.</span></span></h1>
-        <p class="hero__lead">I coordinate projects, keep the people on them informed, and analyze the data behind decisions. I build data products too, and identity and security are the topics I enjoy most.</p>
+        <p class="hero__lead">I work in identity and access management and in project coordination. I like talking with teams to build better products and workflows, and I build software of my own.</p>
       </div>
 
       <div class="about__prose">
-        <p>The work I like starts with learning how people do their jobs and ends with those jobs being easier. So far that has meant coordinating teams and vendors, writing the documentation people work from, and analyzing records to find what is wrong in them.</p>
-        <p class="about__now"><span class="live-dot" aria-hidden="true"></span>Right now I work on the operations platform I built for The Dog Institute, a Brooklyn dog-training business. I worked with the founder and the five-person team to map how they look up customers, sell packages, and take bookings, then built the customer portal and staff tools around those routines, with analog backups alongside the digital flows. Building it meant migrating nine years of customer history, moving payments to Square, and retiring Pike13 in November 2026. The migration consolidated 239,000+ source records into 2,180 customer records. Card processing cost 14.6% of sales in September 2026 on the old processor, and runs about 3% on Square. Now I maintain the platform, add features, and make the flows that mix in-person and digital steps more efficient. I am also building a training mobile app for the institute.</p>
-        <p>Before that I was an operations coordinator on a face-authentication testing program for Google, through Coforge. I ran day-to-day operations, kept the test devices ready, and was the point of contact for quality control, project managers, vendors, and facilities. With Handshake AI I researched real vulnerabilities to test whether AI models refuse to hand out working exploits, and turned the findings into short write-ups for reviewers. At Universal Music Group I updated records for 600+ applications in ServiceNow, wrote CyberArk documentation that covers about half of the team's elevated-access ticket patterns, and presented workflow findings to 300+ staff, including senior leadership.</p>
-        <p>I came up through networking and security. I earned a B.S. in Network Engineering and Security and then an M.S. in Cybersecurity and Information Assurance from Western Governors University, and built home labs along the way to see the attacks and defenses for myself. Identity and security are still the topics I most enjoy thinking in.</p>
-        <p>Outside of work I build data products. Each one starts with public data that is hard to use and ends with something people can search, with the source one click away. You can see them on the <a href="index.html#work">work page</a>. My team also placed second in the Pros V Joes CTF at BSides NYC 2025.</p>
+        <p>The work I like starts with how people do their jobs. I learn the routine, write down who needs access to what, and change the system so the routine takes fewer steps.</p>
+        <p class="about__now"><span class="live-dot" aria-hidden="true"></span>Right now I maintain and extend the operations platform I built for The Dog Institute. I worked with the founder and staff to map how they look up customers, sell packages and take bookings. Then I decided what the platform should do and built it. Account recovery requires proof that the customer owns the email inbox. An old Pike13 record joins a new account only when the verified email matches, and staff must give a reason for each unclear match they settle. Staff tools use role-based access control (RBAC) with four sign-in roles, and the server checks the role on every staff request before it runs it. The migration folded 239,000+ Pike13 records into 2,180 customer records, and Pike13 was retired in November 2026. Card fees were 14.6% of sales in September 2026 on the old processor and are about 3% on Square. I am also building a training app for the institute.</p>
+        <p>I started in identity and access as an IAM SSO intern at Universal Music Group in 2025. I logged 600+ Azure application IDs and updated the ServiceNow records for 600+ applications. I wrote the CyberArk guide for elevated-access requests, which covers about half of the team's PKI and PAM ticket types. With the Application Services and DevOps teams I documented app onboarding and automated secret rotation, which cut onboarding by 4+ engineering hours per application. I presented workflow findings to 300+ staff, including senior leadership.</p>
+        <p>In 2026 I was the operations coordinator on a face-authentication testing program for Google, through Coforge. I ran daily operations, kept the test devices updated, trained engineers on the data-collection steps, and was the contact for quality control, project managers, vendors and facilities. Before that, with Handshake AI, I researched real vulnerabilities to test whether AI models refuse to give out working exploits, and wrote up the findings for reviewers.</p>
+        <p>I studied at Western Governors University, where I earned a B.S. in Network Engineering and Security in 2025 and an M.S. in Cybersecurity and Information Assurance in 2026. I hold the Microsoft Identity and Access Administrator certification, SC-300. My team placed second in the Pros V Joes CTF at BSides NYC 2025.</p>
+        <p>Outside of work I build data products. Each one takes public data that is hard to use and makes it searchable, with a link to the source. They are under <a href="index.html#work">Selected work</a>. Building them is product work: I decide what each one leaves out and check every number before it goes on a page.</p>
       </div>
 
       <aside class="about__side" aria-label="Portrait and education">
@@ -83,15 +84,15 @@
       </div>
       <div class="skills">
         <div>
-          <h3>Coordination and analysis</h3>
+          <h3>Identity and access</h3>
           <ul class="tags">
-            <li>Requirements analysis</li><li>Client discovery</li><li>Workflow design</li><li>Stakeholder communication</li><li>Technical documentation</li><li>Data analysis</li><li>QA</li>
+            <li>IAM</li><li>CIAM</li><li>PAM</li><li>CyberArk</li><li>Microsoft Entra ID</li><li>SSO</li><li>OAuth2</li><li>SAML / OIDC</li><li>RBAC</li><li>ServiceNow</li>
           </ul>
         </div>
         <div>
-          <h3>Identity and access</h3>
+          <h3>Coordination and product</h3>
           <ul class="tags">
-            <li>IAM</li><li>CIAM</li><li>PAM</li><li>CyberArk</li><li>Microsoft Entra ID</li><li>SSO</li><li>OAuth2</li><li>SAML / OIDC</li><li>RBAC</li>
+            <li>Requirements analysis</li><li>Client discovery</li><li>Workflow design</li><li>Stakeholder communication</li><li>Technical documentation</li><li>Data analysis</li><li>QA</li>
           </ul>
         </div>
         <div>
