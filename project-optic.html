@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>OPTIC / OPTICLab Case Study - Alex Cheung</title>
-<meta name="description" content="OPTIC is a source-linked threat-intelligence corpus that extracts actors, malware, IOCs, techniques, and relationships from vendor research.">
+<meta name="description" content="OPTIC is a threat-intelligence database for AI agents. It holds 3,637 reports from six security vendors and ties every finding to the sentence it came from.">
 <meta name="author" content="Alex Cheung">
 <meta name="theme-color" content="#dfdedb">
 <link rel="canonical" href="https://www.alexcheung.info/project-optic.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="OPTIC / OPTICLab Case Study - Alex Cheung">
-<meta property="og:description" content="A public, source-linked threat-intelligence corpus for analyst research and verification.">
+<meta property="og:description" content="A threat-intelligence database for AI agents that ties every finding to the sentence it came from.">
 <meta property="og:url" content="https://www.alexcheung.info/project-optic.html">
 <meta property="og:image" content="https://www.alexcheung.info/assets/projects/optic.png">
-<meta property="og:image:alt" content="OPTICLab public threat-intelligence release page">
+<meta property="og:image:alt" content="opticlab.net homepage, Threat-intel database for AI agents">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,14 +33,15 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="rail rail--long" aria-label="Sections on this page">
-  <ol class="rail__list" style="--n:11; --skip:1">
+  <ol class="rail__list" style="--n:12; --skip:1">
     <li><a class="rail__out" href="index.html#work"><svg class="rail__arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span class="rail__label">Work</span></a></li>
     <li><a href="#top"><span class="rail__label">Intro</span></a></li>
     <li><a href="#s-problem"><span class="rail__label">Problem</span></a></li>
     <li><a href="#s-solution"><span class="rail__label">Solution</span></a></li>
     <li><a href="#s-data-flow"><span class="rail__label">Data Flow</span></a></li>
     <li><a href="#s-design-decisions"><span class="rail__label">Design Decisions</span></a></li>
-    <li><a href="#s-current-public-release"><span class="rail__label">Current Public Release</span></a></li>
+    <li><a href="#s-current-corpus"><span class="rail__label">Current Corpus</span></a></li>
+    <li><a href="#s-benchmark"><span class="rail__label">Benchmark</span></a></li>
     <li><a href="#s-published-analysis"><span class="rail__label">Published Analysis</span></a></li>
     <li><a href="#s-measuring-extraction-quality"><span class="rail__label">Measuring Extraction Quality</span></a></li>
     <li><a href="#s-analyst-tools-over-mcp"><span class="rail__label">Analyst Tools Over MCP</span></a></li>
@@ -53,9 +54,9 @@
   <header class="case-hero" id="top">
     <div class="wrap case-hero__grid">
       <a class="btn btn--outline back" href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to work</a>
-      <p class="eyebrow">Threat-intelligence corpus</p>
+      <p class="eyebrow">Threat-intelligence database</p>
       <h1>OPTIC / OPTICLab</h1>
-      <p class="case-hero__lead">A security reporting pipeline that turns vendor research into a normalized, source-backed threat-intelligence corpus, published with schema documentation and a downloadable PostgreSQL snapshot.</p>
+      <p class="case-hero__lead">A threat-intelligence database for AI agents. OPTIC reads 3,637 reports from six security vendors, stores the actors, malware and techniques they describe, and keeps the sentence behind every finding. Agents query it through OPTIC's own MCP server.</p>
       <div class="case-actions">
         <a class="btn btn--solid" href="https://opticlab.net" target="_blank" rel="noopener">Live product</a>
         <a class="btn btn--outline" href="https://github.com/RubiksTwist/opticLab" target="_blank" rel="noopener">GitHub</a>
@@ -65,23 +66,23 @@
 
   <section class="case-lead" id="s-product-surface">
     <div class="wrap">
-      <h2>Product Surface</h2>
+      <h2>Screenshots</h2>
       <div class="screenshot-grid">
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/optic.webp" style="view-transition-name: shot-optic" alt="OPTICLab public release page with corpus metrics" width="1440" height="1000" decoding="async" fetchpriority="high">
-              <figcaption>OPTICLab public release surface with corpus metrics and downloadable snapshot context.</figcaption>
+              <img src="assets/projects/optic.webp" style="view-transition-name: shot-optic" alt="opticlab.net homepage headed Threat-intel database for AI agents, above an agent session where the OPTIC MCP server answers who_uses for PlugX with a quote from a Sophos report and its link" width="1440" height="1000" decoding="async" fetchpriority="high">
+              <figcaption>The opticlab.net homepage. An agent session asks the OPTIC MCP server who uses PlugX and gets back a vendor quote and link.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/optic-metrics.webp" alt="OPTICLab metrics section titled What you can trust and work with, showing 99.1% of findings with source quotes, 79.3% directly stated, 66.3% of reports with named threat actors, 71.4% with sector targeting, 15,617 searchable IOCs and 2,607 connected relationships" width="1440" height="1000" loading="lazy" decoding="async">
-              <figcaption>The release's metrics section. Each figure says what it lets an analyst trust and how many findings still need review.</figcaption>
+              <img src="assets/projects/optic-benchmark.webp" alt="OPTIC against web search on 15 questions. Bar charts show total tokens per round, 5.4 million for OPTIC against 11.4 million for web search, and tool calls per round, 63 against 311. A split bar shows 160 supported links found only by OPTIC, 153 by both, and 50 only by web search" width="1440" height="1000" loading="lazy" decoding="async">
+              <figcaption>The benchmark section of the homepage. Two agents answered the same 15 questions, one through OPTIC and one through web search.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/optic-unc3886-report.webp" alt="OPTICLab UNC3886 threat model page with tags for Juniper, Fortinet and VMware, an executive summary in four cards, and counts of 13 source files, 122 direct relationships, 6 direct CVEs, 19 tools and 4 of 6 targeted products" width="1440" height="1000" loading="lazy" decoding="async">
-              <figcaption>The UNC3886 threat model, one of five reports published on the release.</figcaption>
+              <img src="assets/projects/optic-unc3886-report.webp" alt="OPTIC UNC3886 threat model page with an executive summary on Juniper routers, Fortinet appliances and VMware ESXi and vCenter, a note that it was checked against the OPTIC database on Nov 30, 2026, and tags for 13 source articles and 1,658 source-pack artifacts" width="1440" height="1000" loading="lazy" decoding="async">
+              <figcaption>The UNC3886 threat model, one of five reports published on opticlab.net.</figcaption>
           </figure>
           <figure class="diagram-frame">
               <img src="assets/diagrams/optic-architecture.svg" alt="OPTIC architecture diagram" width="1100" height="560" loading="lazy" decoding="async">
-              <figcaption>Vendor report ingestion, hybrid extraction, normalization, PostgreSQL corpus, and public release layer.</figcaption>
+              <figcaption>Vendor reports go through extraction into PostgreSQL. The public site and the MCP server both read from that database.</figcaption>
           </figure>
       </div>
     </div>
@@ -91,19 +92,19 @@
     <article class="case-main">
       <section id="s-problem">
         <h2>Problem</h2>
-        <p>Threat reports contain useful actor, malware, infrastructure, technique, and relationship data, but analysts often have to read long narrative reports manually and reconstruct structure themselves. OPTIC makes the extracted structure queryable while preserving links back to source text.</p>
+        <p>Threat reports name actors, malware, infrastructure and techniques, and say how they connect. An analyst who wants that structure has to read each long report and rebuild it by hand. OPTIC stores the structure in a database and keeps the source sentence for every finding.</p>
       </section>
 
       <section id="s-solution">
         <h2>Solution</h2>
-        <p>The pipeline ingests reporting from sources such as Mandiant, Google security resources, Cisco Talos, CrowdStrike, Microsoft, Sophos, and Unit42. It combines deterministic extraction, LLM-assisted inference, vendor-specific normalization, and PostgreSQL models for articles, extraction JSON, entities, aliases, mentions, relationships, and technique facts.</p>
+        <p>OPTIC collects reports from six vendors: Unit 42, Sophos, Cisco Talos, Google/Mandiant, Microsoft Security and CrowdStrike. Code first finds what it can match exactly, such as ATT&amp;CK technique IDs, CVE numbers, file hashes and known names. GLM 5.3 Flash then reads each report and returns the actors, malware, victims, techniques and relationships, with a quote for each item. Code checks every model answer against the report text before anything reaches PostgreSQL.</p>
       </section>
 
       <section id="s-data-flow">
         <h2>Data Flow</h2>
         <figure class="diagram-frame">
             <img src="assets/diagrams/optic-flow.svg" alt="OPTIC extraction flow diagram" width="1100" height="560" loading="lazy" decoding="async">
-            <figcaption>Reports move from collection into quoted extraction records, normalized entities, and public corpus metrics.</figcaption>
+            <figcaption>Report text becomes extraction JSON, then mention and relationship tables. Each finding keeps its source quote, and agents query the tables through MCP.</figcaption>
         </figure>
       </section>
 
@@ -111,45 +112,53 @@
         <h2>Design Decisions</h2>
         <div class="decision-grid">
             <div class="decision-card">
-                <h3>Source Traceability</h3>
-                <p>Source quotes and extraction JSON are retained so structured records can be challenged and traced.</p>
+                <h3>Source Sentence for Every Finding</h3>
+                <p>Every finding keeps the sentence it came from, so a reader can check a claim against the vendor's own words, date and link.</p>
             </div>
             <div class="decision-card">
-                <h3>Archive Versus Corpus</h3>
-                <p>Public copy separates the broader archive from the analyst-usable operational corpus to avoid inflated claims.</p>
+                <h3>Provenance Labels</h3>
+                <p>Each finding is labeled explicit, derived or inferred. 115,329 findings are stated in the report. 32,174 are inferred, mostly ATT&amp;CK mappings of described behavior, and a reader should check them before relying on them.</p>
             </div>
             <div class="decision-card">
-                <h3>Hybrid Extraction</h3>
-                <p>Heuristics handle repeatable patterns while model-assisted inference helps with ambiguous narrative context.</p>
+                <h3>Code Checks Every Model Step</h3>
+                <p>Every name the model returns must appear in the report as the report spells it, and every quote must be real report text. If any model call fails, the whole extraction fails, so OPTIC never stores a half-finished one.</p>
             </div>
             <div class="decision-card">
-                <h3>Snapshot Release</h3>
-                <p>The public release page and downloadable database snapshot make the corpus inspectable outside the local dev environment.</p>
+                <h3>Open Snapshot</h3>
+                <p>The PostgreSQL schema and a March 2026 database snapshot are on GitHub. The application code and MCP server are being prepared for open-source release.</p>
             </div>
         </div>
       </section>
 
-      <section id="s-current-public-release">
-        <h2>Current Public Release</h2>
-        <p>The release on opticlab.net covers 1,078 articles from 4 data sources, 981 of them with current extractions. Those articles yield 40,476 findings. 40,122 of them (99.1%) keep a source quote, and 32,081 come from language the report states directly. The release also holds 15,617 searchable IOCs and 2,607 connected relationships.</p>
-        <p>The release is a snapshot dated March 28, 2026. The working corpus has kept growing since then. By November 24, 2026 it held 1,956 articles from six vendors: Google/Mandiant, Unit 42, Microsoft, Cisco Talos, Sophos, and CrowdStrike.</p>
+      <section id="s-current-corpus">
+        <h2>Current Corpus</h2>
+        <p>On November 30, 2026, OPTIC held 3,637 reports. Unit 42 published 978 of them, Sophos 787, Cisco Talos 666, Google/Mandiant 448, Microsoft Security 406 and CrowdStrike 352. The reports yield 164,721 findings, and 164,704 of them keep their source sentence.</p>
+        <p>The corpus also holds 34,729 relationships, 2,579 actors, 7,351 malware families, 3,315 CVEs and 782 ATT&amp;CK technique IDs. The whole corpus was re-extracted with the current pipeline from November 23 to 28, 2026.</p>
+      </section>
+
+      <section id="s-benchmark">
+        <h2>Benchmark Against Web Search</h2>
+        <p>Two agents answered the same 15 pre-registered questions in five rounds. Each question asked which threat actors use a given tool or malware family. One agent queried OPTIC through its MCP tools, and the other searched the web. Both ran Claude Opus 5.5, and a separate checker judged every citation without knowing which side submitted it.</p>
+        <p>OPTIC used 5.4 million tokens against 11.4 million and made 63 tool calls against 311. It found 313 supported actor-to-tool links against 203. Its precision was 94.8% against 92.7% for web search, or 89.1% under the strictest reading. OPTIC was slower, at 37 minutes against 29.</p>
+        <p>Most of the token gap comes from web search re-reading the pages it fetched. Counting fresh tokens alone, OPTIC used 15% fewer. One question, about certutil, accounts for 27 of OPTIC's 110 extra links.</p>
       </section>
 
       <section id="s-published-analysis">
         <h2>Published Analysis</h2>
-        <p>Most readers will never query a database, so the release also publishes long-form reports written from the corpus. Five are live. Two are threat models for UNC3886 and UNC6201, groups the source reporting links to China. The others cover the Canvas extortion case, Pakistan-linked operations from 2019 to 2025, and Iran-linked operations from 2017 to 2025. Each report links its source articles. The threat models mark which findings the sources state directly, which are modeled, and which are left out.</p>
+        <p>Most readers will never query a database, so opticlab.net also publishes long-form reports written from the corpus. Five are live. Two are threat models for UNC3886 and UNC6201, groups the source reporting links to China. The others cover the Canvas extortion case, Pakistan-linked operations and Iran-linked operations. Each report links its source articles. The threat models mark which findings the sources state directly, which are modeled, and which are left out.</p>
       </section>
 
       <section id="s-measuring-extraction-quality">
         <h2>Measuring Extraction Quality</h2>
-        <p>An audit against the source articles measured precision by data type. It ranged from 98% for ATT&amp;CK IDs copied from report tables down to 37% for techniques the model inferred, so model-extracted data is now gated on what each article actually supports.</p>
-        <p>A reviewed 36-article answer key compares extraction models before the corpus is re-extracted. The best configuration scored 91.7 article-level F1, averaged over two runs. A cheaper model scored 88.4 at roughly one-ninth the cost. Identical runs vary by 2 to 4 points, so smaller gaps are treated as noise.</p>
-        <p>The fairer test is the 24 articles that played no part in tuning. There the two configurations scored about 89 and 87.5. The older extraction now stored in the database scored 72.5 on the 12 tuning articles. The new configurations score higher on those same 12, but they were tuned on them, so that comparison overstates the gain.</p>
+        <p>OPTIC picked its extraction model with a reviewed answer key of 36 articles, six from each vendor. In the clean run, Claude Haiku 5.5 scored 89.4 article-level F1 and GLM 5.3 Flash scored 88.4. On the 24 articles never used for tuning, both scored 88.0. Two runs of the same Haiku setup differed by 6 points on the tuning articles, which is more than the gap between the models. Haiku cost about six times as much, so OPTIC uses GLM 5.3 Flash.</p>
+        <p>Inferred ATT&amp;CK mappings were the weakest data. In a hand-graded sample of 80, 41% were correct. On November 29, 2026, Claude Sonnet checked all 54,892 inferred mappings against their quotes, and OPTIC removed 22,735 of them. Across two runs, 83 to 86% of the remaining mappings are correct. Claude Opus graded that sample, so the figure may overstate the check.</p>
+        <p>GLM 5.3 Flash also missed actor-to-software links in sentences that list several tools. A Claude Sonnet link pass over every threat report added 2,995 links for about $295 at list price.</p>
       </section>
 
       <section id="s-analyst-tools-over-mcp">
         <h2>Analyst Tools Over MCP</h2>
-        <p>A read-only MCP server exposes five tools over stdio: <code>actor_brief</code>, <code>who_uses</code>, <code>whats_new</code>, <code>claim_evidence</code>, and <code>report_counts</code>. Every answer cites vendor, date, and URL, and the tools keep quoted relationships separate from weaker same-report mentions. Cross-vendor identity clusters merge each vendor's name for the same group. When measured, one APT29 brief condensed 41 reports (about 215,000 tokens) into about 1,150 tokens. The server runs locally against the corpus and is not part of the public release. The repository passes 703 automated tests.</p>
+        <p>OPTIC's MCP server is read-only and has five tools. <code>actor_brief</code> profiles one actor across vendors. <code>who_uses</code> lists the actors that use a malware family, tool, service or CVE. <code>whats_new</code> lists reports since a date. <code>claim_evidence</code> returns every quoted statement that links two named things. <code>report_counts</code> counts the reports per year or quarter that mention a set of names. Every answer cites vendor, date and URL.</p>
+        <p>Vendors track the same actor under different names. OPTIC joins those names into one cluster only when a curated alias or a quoted statement supports it. One APT29 brief condensed 41 reports, about 215,000 tokens, into about 1,150 tokens. On November 25, 2026, the repository passed 703 automated tests.</p>
         <figure class="screenshot-frame product-screenshot">
             <img src="assets/projects/optic-actor-brief.webp" alt="OPTIC actor_brief answer for APT29 listing the group's names at each vendor, report coverage by vendor, attribution with a source quote and link from each of four vendors, tools and malware, targeted sectors and countries, identity notes, and the latest reports" width="1280" height="949" loading="lazy" decoding="async">
             <figcaption>An actor_brief answer the local MCP server returned on 2026-11-25, rendered for this page. It drew on 47 reports from 4 vendors and quotes each vendor's attribution.</figcaption>
@@ -163,11 +172,10 @@
           <ul class="case-tag-list">
               <li>Python</li>
               <li>PostgreSQL</li>
-              <li>Hybrid extraction</li>
-              <li>LLM inference</li>
-              <li>Static release site</li>
+              <li>GLM 5.3 Flash</li>
+              <li>Claude Sonnet</li>
               <li>MCP (FastMCP)</li>
-              <li>Database snapshot</li>
+              <li>Static site</li>
           </ul>
       </section>
     </aside>
