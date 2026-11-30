@@ -1,14 +1,55 @@
 <svg width="1100" height="560" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
   <title id="title">Threatdle architecture</title>
-  <desc id="desc">Threatdle architecture showing ATT&amp;CK, MISP, curated flows, puzzle generation, Netlify Functions, and the browser game.</desc>
+  <desc id="desc">MITRE ATT&amp;CK groups, OPTIC vendor reports and MISP aliases feed case drafting. A person approves each case, and a scheduler assigns one case per mode per day. The cases and schedule go to Cloudflare R2 as a private bundle. The Netlify build fetches and verifies it, and two Netlify Functions serve the game to a browser that only holds a public list of groups.</desc>
   <rect width="1100" height="560" fill="#f7faf9"/>
-  <text x="52" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">Threatdle Architecture</text>
+  <text x="40" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">Threatdle Architecture</text>
   <g font-family="Arial" fill="#10251f">
-    <rect x="70" y="150" width="210" height="105" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/><text x="105" y="193" font-size="18" font-weight="700">Threat Intel Data</text><text x="105" y="222" font-size="14">ATT&amp;CK, MISP, curated flows</text>
-    <rect x="445" y="150" width="210" height="105" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/><text x="485" y="193" font-size="18" font-weight="700">Puzzle Builder</text><text x="485" y="222" font-size="14">Snapshot + daily generation</text>
-    <rect x="820" y="150" width="210" height="105" rx="10" fill="#fff4df" stroke="#d9b76f"/><text x="858" y="193" font-size="18" font-weight="700">Browser Game</text><text x="858" y="222" font-size="14">Actor, malware, technique</text>
-    <rect x="445" y="350" width="210" height="105" rx="10" fill="#f1edf8" stroke="#b1a2cf"/><text x="486" y="393" font-size="18" font-weight="700">Netlify API</text><text x="486" y="422" font-size="14">today, day, pool, guess</text>
+    <rect x="40" y="150" width="220" height="120" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/>
+    <text x="60" y="190" font-size="18" font-weight="700">Threat Data</text>
+    <text x="60" y="218" font-size="14">ATT&amp;CK groups + software</text>
+    <text x="60" y="240" font-size="14">OPTIC vendor reports</text>
+    <text x="60" y="262" font-size="14">MISP galaxy aliases</text>
+
+    <rect x="310" y="150" width="220" height="120" rx="10" fill="#fbeee8" stroke="#d6a48f"/>
+    <text x="330" y="190" font-size="18" font-weight="700">Case Drafting</text>
+    <text x="330" y="218" font-size="14">Plain-English clues</text>
+    <text x="330" y="240" font-size="14">Source quote per clue</text>
+    <text x="330" y="262" font-size="14">Checked by npm run check</text>
+
+    <rect x="580" y="150" width="220" height="120" rx="10" fill="#fff4df" stroke="#d9b76f"/>
+    <text x="600" y="190" font-size="18" font-weight="700">Human Review</text>
+    <text x="600" y="218" font-size="14">Approval hash per case</text>
+    <text x="600" y="240" font-size="14">157 cases approved</text>
+
+    <rect x="850" y="150" width="220" height="120" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/>
+    <text x="870" y="190" font-size="18" font-weight="700">Schedule</text>
+    <text x="870" y="218" font-size="14">One case per mode a day</text>
+    <text x="870" y="240" font-size="14">No repeat within 14 days</text>
+    <text x="870" y="262" font-size="14">Runs 365 days ahead</text>
+
+    <rect x="850" y="380" width="220" height="120" rx="10" fill="#f1edf8" stroke="#b1a2cf"/>
+    <text x="870" y="420" font-size="18" font-weight="700">Cloudflare R2</text>
+    <text x="870" y="448" font-size="14">Private answer bundle</text>
+    <text x="870" y="470" font-size="14">Optional SHA-256 pin</text>
+
+    <rect x="580" y="380" width="220" height="120" rx="10" fill="#fbeee8" stroke="#d6a48f"/>
+    <text x="600" y="420" font-size="18" font-weight="700">Netlify Build</text>
+    <text x="600" y="448" font-size="14">Fails unless the bundle</text>
+    <text x="600" y="470" font-size="14">verifies and the schedule</text>
+    <text x="600" y="492" font-size="14">covers 60 days</text>
+
+    <rect x="310" y="380" width="220" height="120" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/>
+    <text x="330" y="420" font-size="18" font-weight="700">Netlify Functions</text>
+    <text x="330" y="448" font-size="14">/api/today, /api/guess</text>
+    <text x="330" y="470" font-size="14">Finish records in Blobs</text>
+
+    <rect x="40" y="380" width="220" height="120" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/>
+    <text x="60" y="420" font-size="18" font-weight="700">Browser</text>
+    <text x="60" y="448" font-size="14">Public pool.json</text>
+    <text x="60" y="470" font-size="14">No answers, no tool ids</text>
+
+    <text x="975" y="331" font-size="14" fill="#52635f">Kept out of git</text>
   </g>
-  <g stroke="#52635f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M280 202 H445"/><path d="M655 202 H820"/><path d="M550 255 V350"/><path d="M655 402 C760 380 810 300 850 255"/></g>
-  <g fill="#52635f"><polygon points="436,192 454,202 436,212"/><polygon points="811,192 829,202 811,212"/><polygon points="540,341 550,359 560,341"/><polygon points="842,266 855,247 861,270"/></g>
+  <g stroke="#52635f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M260 210 H302"/><path d="M530 210 H572"/><path d="M800 210 H842"/><path d="M960 270 V372"/><path d="M850 440 H808"/><path d="M580 440 H538"/><path d="M310 440 H268"/></g>
+  <g fill="#52635f"><polygon points="296,200 312,210 296,220"/><polygon points="566,200 582,210 566,220"/><polygon points="836,200 852,210 836,220"/><polygon points="950,366 960,382 970,366"/><polygon points="814,430 798,440 814,450"/><polygon points="544,430 528,440 544,450"/><polygon points="274,430 258,440 274,450"/></g>
 </svg>
