@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="pill">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Shopify Cart Hold Case Study - Alex Cheung</title>
+<meta name="description" content="Shopify Cart Hold is a live Shopify app that reserves a rare record for 10 minutes once a shopper adds it to the cart. Built for a record store and open source.">
+<meta name="author" content="Alex Cheung">
+<meta name="theme-color" content="#dfdedb">
+<link rel="canonical" href="https://www.alexcheung.info/project-shopify-cart-hold.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Cart Hold Case Study - Alex Cheung">
+<meta property="og:description" content="A live Shopify app that holds a rare record for 10 minutes so nobody else can buy it while the shopper finishes.">
+<meta property="og:url" content="https://www.alexcheung.info/project-shopify-cart-hold.html">
+<meta property="og:image" content="https://www.alexcheung.info/assets/projects/shopify-cart-hold.png">
+<meta property="og:image:alt" content="A cart drawer with a held CD reserved for 10 minutes next to an ordinary LP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Urbanist:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
+<script src="app.js?v=2" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3c0-2.6-1.6-3.8-3.7-3.8-1.4 0-2.4.8-2.8 1.6V9.7H8.5v8.8H12v-4.9c0-1.3.3-2.5 1.8-2.5s1.5 1.4 1.5 2.6v4.8h3.2M5.5 6.2a2 2 0 1 0 4 0 2 2 0 0 0-4 0m.3 12.3h3.4V9.7H5.8v8.8Z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.31-3.36-1.31-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .08 1.53 1.03 1.53 1.03.87 1.55 2.34 1.1 2.91.85.09-.65.35-1.1.63-1.35-2.22-.25-4.55-1.11-4.55-4.95 0-1.11.38-2 1.03-2.71-.1-.25-.38-1.29.1-2.64 0 0 .84-.27 2.75 1.02A9.7 9.7 0 0 1 12 6.84c.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.48 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.85-2.34 4.7-4.57 4.95.36.31.69.91.69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="rail rail--long" aria-label="Sections on this page">
+  <ol class="rail__list" style="--n:9; --skip:1">
+    <li><a class="rail__out" href="index.html#work"><svg class="rail__arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span class="rail__label">Work</span></a></li>
+    <li><a href="#top"><span class="rail__label">Intro</span></a></li>
+    <li><a href="#s-problem"><span class="rail__label">Problem</span></a></li>
+    <li><a href="#s-solution"><span class="rail__label">Solution</span></a></li>
+    <li><a href="#s-how-it-works"><span class="rail__label">How It Works</span></a></li>
+    <li><a href="#s-hard-cases"><span class="rail__label">Hard Cases</span></a></li>
+    <li><a href="#s-security"><span class="rail__label">Security</span></a></li>
+    <li><a href="#s-release-and-validation"><span class="rail__label">Release And Validation</span></a></li>
+    <li><a href="#next"><span class="rail__label">Next</span></a></li>
+  </ol>
+</nav>
+
+<main id="main" class="case">
+
+  <header class="case-hero" id="top">
+    <div class="wrap case-hero__grid">
+      <a class="btn btn--outline back" href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to work</a>
+      <p class="eyebrow">Live Shopify app, open source</p>
+      <h1>Shopify Cart Hold</h1>
+      <p class="case-hero__lead">A Shopify app that reserves a rare record for 10 minutes once a shopper adds it to the cart, so nobody else can buy that copy while they finish. I built it at the request of Fusetron Sound, a record store, and it runs on their storefront.</p>
+      <div class="case-actions">
+        <a class="btn btn--solid" href="https://github.com/RubiksTwist/shopify-cart-hold" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="case-lead" id="s-product-surface">
+    <div class="wrap">
+      <h2>Product Surface</h2>
+      <div class="screenshot-grid">
+          <figure class="screenshot-frame">
+              <img src="assets/projects/shopify-cart-hold-drawer.webp" style="view-transition-name: shot-hold" alt="Cart drawer on the live store with a held CD reserved for 10 minutes, below an ordinary LP" width="1280" height="900" decoding="async" fetchpriority="high">
+              <figcaption>The live store's cart drawer. The held CD has its own line, a timer, and a link to release it. The LP above it is an ordinary cart line.</figcaption>
+          </figure>
+          <figure class="screenshot-frame">
+              <img src="assets/projects/shopify-cart-hold-cart.webp" alt="Cart page on the live store with the held CD showing 9 minutes 52 seconds left" width="1280" height="900" loading="lazy" decoding="async">
+              <figcaption>The same reservation on the cart page, counting down. Both screenshots come from a verification run on the live store on November 22, 2026.</figcaption>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap case-layout">
+    <article class="case-main">
+      <section id="s-problem">
+        <h2>Problem</h2>
+        <p>Fusetron Sound sells records that often exist as a single copy. A Shopify cart does not reserve stock, so two shoppers can have the last copy in their carts at once. Whoever pays first gets it, and the other shopper finds out at checkout. The owner asked for a short hold, so that a shopper who adds a rare record has time to finish buying it.</p>
+      </section>
+
+      <section id="s-solution">
+        <h2>Solution</h2>
+        <p>Before writing any code, I tested how Shopify tracks inventory on a development store. A Draft Order can reserve a unit until a set deadline. The unit moves from available to reserved, the store's stock counts stay true, and the normal checkout cannot sell that copy to anyone else. I built the hold on that feature instead of changing stock counts by hand.</p>
+        <p>The owner tags a product <code>on-hold</code> to turn the hold on for it. Ordinary products keep Shopify's normal cart, untouched. A held record appears in the cart drawer as its own line, with a countdown and a link to release it. At checkout, the held records and the ordinary cart lines go onto one Draft Order, so the shopper pays once.</p>
+      </section>
+
+      <section id="s-how-it-works">
+        <h2>How It Works</h2>
+        <ol>
+          <li>A theme app extension loads the storefront script. On a tagged product, the script asks whether the copy is free, and the button reads <strong>Sold out</strong> while another shopper holds it.</li>
+          <li>When the shopper adds a tagged record, the request goes to the store's own domain. Shopify's App Proxy signs it and forwards it to a Cloudflare Worker.</li>
+          <li>The Worker checks the signature, records the hold in Cloudflare D1, and adds the record to that shopper's Draft Order with a 10-minute deadline.</li>
+          <li>At checkout, the Worker adds the shopper's ordinary cart lines to the same Draft Order and sends the shopper to pay.</li>
+          <li>A scheduled job runs every 5 minutes and releases holds that ran out.</li>
+          <li>The app's page in the Shopify admin lists the records held right now and the latest 200 reservation events, in plain English.</li>
+        </ol>
+      </section>
+
+      <section id="s-hard-cases">
+        <h2>Hard Cases</h2>
+        <div class="decision-grid">
+            <div class="decision-card">
+                <h3>Two Shoppers, One Copy</h3>
+                <p>Shopify will reserve the same copy on two Draft Orders without complaint. When two shoppers add the last copy at the same moment, the Worker now lets exactly one succeed and tells the other to try again.</p>
+            </div>
+            <div class="decision-card">
+                <h3>One Shopper, Two Requests</h3>
+                <p>A shopper's holds share one Draft Order, and Shopify replaces all of its lines on every update. Two requests at once could overwrite each other. A per-shopper lock in D1 makes them take turns.</p>
+            </div>
+            <div class="decision-card">
+                <h3>Requests That Get Cut Off</h3>
+                <p>If a request fails after Shopify creates the Draft Order, the Worker finds the orphaned order by its tag and deletes it. A hold stuck halfway is given up after one minute, so the shopper can try again.</p>
+            </div>
+            <div class="decision-card">
+                <h3>Paying At The Deadline</h3>
+                <p>A shopper who starts paying before the deadline gets 10 more minutes. Shopify keeps the copy reserved past that, so the Worker always cleans up before the copy can go to someone else.</p>
+            </div>
+        </div>
+      </section>
+
+      <section id="s-security">
+        <h2>Security</h2>
+        <p>Every way into the Worker is checked. Storefront requests, launches from the Shopify admin, and Shopify webhooks each carry a Shopify signature. The Worker verifies it with the app secret, rejects anything older than 5 minutes, and compares signatures in constant time. A request that skips the App Proxy gets a 401, which I confirmed against the live Worker on November 30, 2026. A shopper can read and change only their own holds. No Shopify credential lives in the browser or the repository. The Worker gets a short-lived Admin API token when it needs one.</p>
+      </section>
+
+      <section id="s-release-and-validation">
+        <h2>Release And Validation</h2>
+        <p>Each version is a Git tag tied to exactly one deployment. I cut versions 1.0.0 through 1.4.0 between November 22 and November 25, 2026, and the changelog records what changed for shoppers and the known limits of each one. On November 30, 2026, the 83 Worker tests and 8 storefront tests passed and the typecheck was clean. A Playwright verification skill drives the live store through reserve and release, a mixed-cart checkout that stops before payment, last-copy races, and recovery from cut-off requests. The code is open source under the MIT license, with a guide for running it on another store.</p>
+      </section>
+    </article>
+
+    <aside class="case-sidebar">
+      <section class="evidence-panel">
+          <h2>Stack</h2>
+          <ul class="case-tag-list">
+              <li>TypeScript</li>
+              <li>Cloudflare Workers</li>
+              <li>Cloudflare D1</li>
+              <li>Shopify Admin GraphQL API</li>
+              <li>Shopify Draft Orders</li>
+              <li>Shopify App Proxy</li>
+              <li>Theme app extension</li>
+              <li>JavaScript</li>
+              <li>Playwright</li>
+          </ul>
+      </section>
+
+      <section class="evidence-panel">
+          <h2>Highlights</h2>
+          <ul>
+              <li>Live on a real record store.</li>
+              <li>10-minute hold with a countdown in the cart.</li>
+              <li>Held and ordinary items check out together.</li>
+              <li>Signed requests at every entry point.</li>
+              <li>Five tagged releases in four days.</li>
+          </ul>
+      </section>
+    </aside>
+  </div>
+
+</main>
+
+<nav class="next-up" id="next" aria-label="Continue">
+  <div class="wrap">
+    <a href="project-reddit-scroll-limiter.html">
+      <span class="next-up__label mono">Next project</span>
+      <span class="next-up__title"><strong>Reddit Scroll Limiter Case Study</strong><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+  </div>
+</nav>
+
+<footer class="closing" id="contact" aria-labelledby="contact-h">
+  <div class="wrap closing__grid">
+    <div class="closing__main">
+      <h2 id="contact-h">Resume on request.</h2>
+      <div class="closing__side">
+        <p>I tailor it to each role. Tell me which position you are hiring for and I will send the version that fits.</p>
+        <div class="closing__actions">
+          <a class="btn btn--light" href="mailto:alexchg0106@gmail.com?subject=Resume%20request">Email me</a>
+          <ul class="socials socials--light" aria-label="Profiles">
+            <li><a href="https://www.linkedin.com/in/alex-cheung-878632290" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="https://github.com/RubiksTwist" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="closing__foot">
+      <div class="closing__cols">
+        <nav class="closing__links" aria-labelledby="f-work">
+          <p class="mono" id="f-work">Work</p>
+          <a href="project-dog-institute.html">The Dog Institute</a>
+          <a href="project-justrescues.html">Just Rescues</a>
+          <a href="project-optic.html">OPTIC / OPTICLab</a>
+          <a href="project-healthcode.html">HealthCode</a>
+          <a href="project-threatdle.html">Threatdle</a>
+          <a href="project-shopify-cart-hold.html" aria-current="page">Shopify Cart Hold</a>
+          <a href="project-reddit-scroll-limiter.html">Reddit Scroll Limiter</a>
+          <a href="project-ehs-intel.html">EHS Intel</a>
+          <a href="project-market-intel.html">SPY GEX + AI Morning Call</a>
+          <a href="project-ai-security-lab.html">AI Security Testing Lab</a>
+        </nav>
+        <nav class="closing__links" aria-labelledby="f-more">
+          <p class="mono" id="f-more">Alex Cheung</p>
+          <a href="about.html">About</a>
+          <a href="https://github.com/RubiksTwist" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/alex-cheung-878632290" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <p class="closing__legal mono"><span>&copy; 2026 Alex Cheung</span><span>Hosted on Azure Static Web Apps</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
