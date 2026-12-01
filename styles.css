@@ -360,6 +360,7 @@ h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
 .preview img[data-p="threatdle"] { opacity: 1; }
 .more__grid:has(.index__row:is(:hover, :focus-within)) .preview img { opacity: 0; }
 .more__grid:has(.index__row[data-p="threatdle"]:is(:hover, :focus-within)) .preview img[data-p="threatdle"],
+.more__grid:has(.index__row[data-p="hold"]:is(:hover, :focus-within)) .preview img[data-p="hold"],
 .more__grid:has(.index__row[data-p="reddit"]:is(:hover, :focus-within)) .preview img[data-p="reddit"],
 .more__grid:has(.index__row[data-p="ehs"]:is(:hover, :focus-within)) .preview img[data-p="ehs"],
 .more__grid:has(.index__row[data-p="gex"]:is(:hover, :focus-within)) .preview img[data-p="gex"],
@@ -568,6 +569,10 @@ h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
 .case-main p + p { margin-top: 1.1em; }
 .case-main p + figure { margin-top: 28px; }
 .case-main code { font: 400 .84em/1 var(--mono); padding: 2px 6px; background: rgba(38, 37, 30, .07); }
+.case-main ol { list-style: decimal; padding-left: 1.4em; max-width: 62ch; }
+.case-main ol li { font-size: 19px; line-height: 1.65; padding-left: .3em; }
+.case-main ol li + li { margin-top: .7em; }
+.case-main ol li::marker { font: 500 .8em var(--mono); color: var(--accent); }
 .case-main a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 
 .decision-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); margin-top: 28px; }
