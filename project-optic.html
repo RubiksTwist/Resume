@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>OPTIC / OPTICLab Case Study - Alex Cheung</title>
-<meta name="description" content="OPTIC is a threat-intelligence database for AI agents. It holds 3,637 reports from six security vendors and ties every finding to the sentence it came from.">
+<meta name="description" content="OPTIC is a threat-intelligence database for AI agents. It holds 4,411 reports from seven security vendors and ties every finding to the sentence it came from.">
 <meta name="author" content="Alex Cheung">
 <meta name="theme-color" content="#dfdedb">
 <link rel="canonical" href="https://www.alexcheung.info/project-optic.html">
@@ -56,10 +56,11 @@
       <a class="btn btn--outline back" href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to work</a>
       <p class="eyebrow">Threat-intelligence database</p>
       <h1>OPTIC / OPTICLab</h1>
-      <p class="case-hero__lead">A threat-intelligence database for AI agents. OPTIC reads 3,637 reports from six security vendors, stores the actors, malware and techniques they describe, and keeps the sentence behind every finding. Agents query it through OPTIC's own MCP server.</p>
+      <p class="case-hero__lead">A threat-intelligence database for AI agents. OPTIC reads 4,411 reports from seven security vendors, stores the actors, malware and techniques they describe, and keeps the sentence behind every finding. Agents query it through OPTIC's own MCP server.</p>
       <div class="case-actions">
         <a class="btn btn--solid" href="https://opticlab.net" target="_blank" rel="noopener">Live product</a>
         <a class="btn btn--outline" href="https://github.com/RubiksTwist/opticLab" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--outline" href="https://github.com/RubiksTwist/optic-mcp" target="_blank" rel="noopener">MCP server</a>
       </div>
     </div>
   </header>
@@ -97,7 +98,7 @@
 
       <section id="s-solution">
         <h2>Solution</h2>
-        <p>OPTIC collects reports from six vendors: Unit 42, Sophos, Cisco Talos, Google/Mandiant, Microsoft Security and CrowdStrike. Code first finds what it can match exactly, such as ATT&amp;CK technique IDs, CVE numbers, file hashes and known names. GLM 5.3 Flash then reads each report and returns the actors, malware, victims, techniques and relationships, with a quote for each item. Code checks every model answer against the report text before anything reaches PostgreSQL.</p>
+        <p>OPTIC collects reports from seven vendors: Unit 42, Sophos, Cisco Talos, Kaspersky's Securelist, CrowdStrike, Google/Mandiant and Microsoft Security. Code first finds what it can match exactly, such as ATT&amp;CK technique IDs, CVE numbers, file hashes and known names. GLM 5.3 Flash then reads each report and returns the actors, malware, victims, techniques and relationships, with a quote for each item. Code checks every model answer against the report text before anything reaches PostgreSQL.</p>
       </section>
 
       <section id="s-data-flow">
@@ -117,23 +118,23 @@
             </div>
             <div class="decision-card">
                 <h3>Provenance Labels</h3>
-                <p>Each finding is labeled explicit, derived or inferred. 115,329 findings are stated in the report. 32,174 are inferred, mostly ATT&amp;CK mappings of described behavior, and a reader should check them before relying on them.</p>
+                <p>Each finding is labeled explicit, derived or inferred. 139,321 findings are stated in the report. 45,313 are inferred, mostly ATT&amp;CK mappings of described behavior, and a reader should check them before relying on them.</p>
             </div>
             <div class="decision-card">
                 <h3>Code Checks Every Model Step</h3>
                 <p>Every name the model returns must appear in the report as the report spells it, and every quote must be real report text. If any model call fails, the whole extraction fails, so OPTIC never stores a half-finished one.</p>
             </div>
             <div class="decision-card">
-                <h3>Open Snapshot</h3>
-                <p>The PostgreSQL schema and a March 2026 database snapshot are on GitHub. The application code and MCP server are being prepared for open-source release.</p>
+                <h3>Open Corpus and MCP Server</h3>
+                <p>Each corpus update is published on GitHub as a SQLite database with checksums and a manifest. The MCP server is open source and downloads the latest release for you.</p>
             </div>
         </div>
       </section>
 
       <section id="s-current-corpus">
         <h2>Current Corpus</h2>
-        <p>On November 30, 2026, OPTIC held 3,637 reports. Unit 42 published 978 of them, Sophos 787, Cisco Talos 666, Google/Mandiant 448, Microsoft Security 406 and CrowdStrike 352. The reports yield 164,721 findings, and 164,704 of them keep their source sentence.</p>
-        <p>The corpus also holds 34,729 relationships, 2,579 actors, 7,351 malware families, 3,315 CVEs and 782 ATT&amp;CK technique IDs. The whole corpus was re-extracted with the current pipeline from November 23 to 28, 2026.</p>
+        <p>The December 12, 2026 release holds 4,411 reports, published from 2005 to December 2026. Unit 42 published 980 of them, Sophos 789, Cisco Talos 669, Kaspersky's Securelist 609, CrowdStrike 507, Google/Mandiant 448 and Microsoft Security 409. The reports yield 204,937 findings, and 204,920 of them keep their source sentence.</p>
+        <p>The corpus also holds 39,719 relationships, 2,700 actors, 8,580 malware families, 4,194 CVEs and 901 ATT&amp;CK technique IDs. The 3,637 reports in the corpus at the end of November were re-extracted with the current pipeline from November 23 to 28, 2026. Kaspersky's Securelist was added in early December.</p>
       </section>
 
       <section id="s-benchmark">
