@@ -43,6 +43,27 @@ foreach ($htmlFile in $htmlFiles) {
         }
     }
 
+    $description = [System.Net.WebUtility]::HtmlDecode([regex]::Match($content, '<meta\s+name="description"\s+content="([^"]*)">').Groups[1].Value)
+    if ($description.Length -gt 160) {
+        $failures.Add("$pageName has a $($description.Length)-character meta description; search results cut it off past about 160.")
+    }
+
+    $jsonLd = [regex]::Matches($content, '<script type="application/ld\+json">([\s\S]*?)</script>')
+    if ($pageName -in 'index.html', 'about.html' -or $pageName -like 'project-*.html') {
+        if ($jsonLd.Count -ne 1) {
+            $failures.Add("$pageName must contain exactly one JSON-LD block; found $($jsonLd.Count). Run node scripts/build-jsonld.mjs.")
+        } else {
+            try {
+                $data = $jsonLd[0].Groups[1].Value | ConvertFrom-Json
+                if ($data.description -and $data.description -ne $description) {
+                    $failures.Add("$pageName has JSON-LD whose description differs from its meta description. Run node scripts/build-jsonld.mjs.")
+                }
+            } catch {
+                $failures.Add("$pageName has JSON-LD that does not parse: $($_.Exception.Message)")
+            }
+        }
+    }
+
     $canonical = [regex]::Match($content, '<link\s+rel="canonical"\s+href="([^"]+)">').Groups[1].Value
     if ($canonical -and -not $sitemap.Contains("<loc>$canonical</loc>")) {
         $failures.Add("$pageName has a canonical URL that sitemap.xml does not list. Run node scripts/build-sitemap.mjs.")
