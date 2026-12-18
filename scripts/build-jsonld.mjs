@@ -1,5 +1,5 @@
 // Writes each page's JSON-LD block from the page's own head, so the structured data says what the meta tags say.
-// index.html gets a Person; each project-*.html gets an Article dated by the commit that added the page.
+// index.html gets a Person, about.html a ProfilePage about that Person, and each project-*.html an Article dated by the commit that added the page.
 // Run from the site root after changing a page's title, description, canonical URL or image: node scripts/build-jsonld.mjs
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -31,6 +31,7 @@ const firstCommitDate = (page) => {
 function graphFor(page, html) {
   const url = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (page === 'index.html') return { '@context': 'https://schema.org', ...PERSON };
+  if (page === 'about.html') return { '@context': 'https://schema.org', '@type': 'ProfilePage', url, mainEntity: PERSON };
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -44,7 +45,7 @@ function graphFor(page, html) {
   };
 }
 
-const pages = readdirSync('.').filter((name) => name === 'index.html' || /^project-.+\.html$/.test(name)).sort();
+const pages = readdirSync('.').filter((name) => name === 'index.html' || name === 'about.html' || /^project-.+\.html$/.test(name)).sort();
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
   const eol = html.includes('\r\n') ? '\r\n' : '\n';

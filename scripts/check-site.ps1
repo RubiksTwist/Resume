@@ -49,7 +49,7 @@ foreach ($htmlFile in $htmlFiles) {
     }
 
     $jsonLd = [regex]::Matches($content, '<script type="application/ld\+json">([\s\S]*?)</script>')
-    if ($pageName -eq 'index.html' -or $pageName -like 'project-*.html') {
+    if ($pageName -in 'index.html', 'about.html' -or $pageName -like 'project-*.html') {
         if ($jsonLd.Count -ne 1) {
             $failures.Add("$pageName must contain exactly one JSON-LD block; found $($jsonLd.Count). Run node scripts/build-jsonld.mjs.")
         } else {
