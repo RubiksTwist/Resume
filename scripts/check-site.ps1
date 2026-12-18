@@ -10,6 +10,8 @@ $failures = [System.Collections.Generic.List[string]]::new()
 $warnings = [System.Collections.Generic.List[string]]::new()
 $externalUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $contentCache = @{}
+$sitemapPath = Join-Path $siteRoot 'sitemap.xml'
+$sitemap = if (Test-Path -LiteralPath $sitemapPath) { Get-Content -Raw -LiteralPath $sitemapPath } else { '' }
 
 function Get-PageContent {
     param([string]$Path)
@@ -39,6 +41,11 @@ foreach ($htmlFile in $htmlFiles) {
         if ($content -notmatch $requirement.Value) {
             $failures.Add("$pageName is missing $($requirement.Key).")
         }
+    }
+
+    $canonical = [regex]::Match($content, '<link\s+rel="canonical"\s+href="([^"]+)">').Groups[1].Value
+    if ($canonical -and -not $sitemap.Contains("<loc>$canonical</loc>")) {
+        $failures.Add("$pageName has a canonical URL that sitemap.xml does not list. Run node scripts/build-sitemap.mjs.")
     }
 
     $h1Count = [regex]::Matches($content, '<h1(?:\s[^>]*)?>', 'IgnoreCase').Count
