@@ -23,12 +23,12 @@
     "id": "healthcode",
     "name": "HealthCode",
     "type": "Public-health data product",
-    "description": "A full-stack restaurant inspection app with jurisdiction adapters, Postgres normalization, risk tagging, search, ranking, and map workflows.",
-    "liveUrl": "https://healthcode-staging.netlify.app/",
+    "description": "NYC restaurant inspection grades on a map for the web, iPhone, and Android, built from one Expo codebase and read from static files that a daily job publishes to Cloudflare R2.",
+    "liveUrl": "https://nyhealthcode.com/",
     "detailPage": "project-healthcode.html",
     "githubUrl": "https://github.com/RubiksTwist/healthCodeApp",
     "screenshot": "assets/projects/healthcode.png",
-    "captureUrl": "https://healthcode-staging.netlify.app/"
+    "captureUrl": "https://nyhealthcode.com/"
   },
   {
     "id": "optic",
