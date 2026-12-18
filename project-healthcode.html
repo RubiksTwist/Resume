@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HealthCode Case Study - Alex Cheung</title>
-<meta name="description" content="HealthCode turns fragmented restaurant inspection records into searchable maps, rankings, risk signals, and practical public-health workflows.">
+<meta name="description" content="HealthCode maps New York City restaurant inspection grades on the web, iPhone, and Android, from static files rebuilt every day.">
 <meta name="author" content="Alex Cheung">
 <meta name="theme-color" content="#dfdedb">
 <link rel="canonical" href="https://www.alexcheung.info/project-healthcode.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="HealthCode Case Study - Alex Cheung">
-<meta property="og:description" content="A restaurant inspection intelligence product built from fragmented public-health records.">
+<meta property="og:description" content="NYC restaurant inspection grades on a map, on the web, iPhone, and Android.">
 <meta property="og:url" content="https://www.alexcheung.info/project-healthcode.html">
 <meta property="og:image" content="https://www.alexcheung.info/assets/projects/healthcode.png">
 <meta property="og:image:alt" content="HealthCode restaurant inspection application">
@@ -55,8 +55,8 @@
       <h1>HealthCode</h1>
       <p class="case-hero__lead">Full-stack restaurant inspection intelligence that turns fragmented public health records into searchable, map-based decision workflows.</p>
       <div class="case-actions">
-        <a class="btn btn--solid" href="https://healthcode-staging.netlify.app/" target="_blank" rel="noopener">Live staging</a>
-        <a class="btn btn--outline" href="https://healthcode-api-staging.onrender.com/health" target="_blank" rel="noopener">API health</a>
+        <a class="btn btn--solid" href="https://nyhealthcode.com/" target="_blank" rel="noopener">Visit nyhealthcode.com</a>
+        <a class="btn btn--outline" href="https://data.nyhealthcode.com/freshness.json" target="_blank" rel="noopener">Data freshness</a>
       </div>
     </div>
   </header>
@@ -66,24 +66,24 @@
       <h2>Product Surface</h2>
       <div class="screenshot-grid">
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/healthcode-nearby-map.webp" style="view-transition-name: shot-healthcode" alt="HealthCode Near me view in Williamsburg, Brooklyn, with 100 nearby restaurants as grade-colored markers on a street map above a list of the closest places and their grades" width="1440" height="880" decoding="async" fetchpriority="high">
-              <figcaption>Near me on the staging site, with the location set to Williamsburg, Brooklyn. Markers are colored by inspection grade on the self-hosted basemap.</figcaption>
+              <img src="assets/projects/healthcode-nearby-map.webp" style="view-transition-name: shot-healthcode" alt="HealthCode map of Williamsburg, Brooklyn, with restaurants grouped into numbered clusters ringed in blue, green and orange by their grade mix, a grade legend, and a card at the bottom for a B-grade coffee shop with links to its inspection history, Google Maps and Apple Maps" width="1440" height="880" decoding="async" fetchpriority="high">
+              <figcaption>The map on nyhealthcode.com around Williamsburg, Brooklyn, with one restaurant's card open. Each cluster's ring shows its mix of A, B, and C grades.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/healthcode-restaurant-detail.webp" alt="HealthCode restaurant page for a Brooklyn restaurant with a B grade, showing its latest inspection, score and four violations, each with a plain-language label beside the official wording and a critical flag where it applies" width="1440" height="1000" loading="lazy" decoding="async">
+              <img src="assets/projects/healthcode-restaurant-detail.webp" alt="HealthCode restaurant page for a Brooklyn coffee shop with a posted B grade, listing the posted card, latest result, last inspection and trend, Directions, Google Maps and Apple Maps buttons, and its latest violations, each with a plain-language label, a risk level and the official text" width="1440" height="1000" loading="lazy" decoding="async">
               <figcaption>A restaurant page. Each violation shows a plain-language label next to the city's official wording.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/healthcode-rankings.webp" alt="HealthCode neighborhood rankings for Williamsburg sorted by lowest concern, with sort buttons for lowest, highest, improved, recent, pest and temperature, and ranked restaurants with score, inspection date, trend and top issue" width="1000" height="760" loading="lazy" decoding="async">
-              <figcaption>Williamsburg neighborhood rankings, sorted by lowest inspection concern.</figcaption>
+              <img src="assets/projects/healthcode-map-history.webp" alt="The same restaurant card pulled up to fill the screen, showing its March 2026 re-inspection with a B grade, a score of 16 and four violations" width="1440" height="880" loading="lazy" decoding="async">
+              <figcaption>Pulling the card up shows the restaurant's full inspection history without leaving the map.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/healthcode-phone.webp" alt="HealthCode Near me view at phone width, with the search box, the grade-colored map and the nearby list stacked in one column" width="780" height="1688" loading="lazy" decoding="async">
-              <figcaption>The same Near me view on a 390px-wide phone screen.</figcaption>
+              <img src="assets/projects/healthcode-phone.webp" alt="HealthCode map at phone width, with the search box, grade clusters, zoom and locate buttons, the grade legend, and a strip at the bottom that reads NYC restaurant inspection grades" width="780" height="1688" loading="lazy" decoding="async">
+              <figcaption>The map on a 390px-wide phone screen, with the one-line note that says what the site is on first load.</figcaption>
           </figure>
           <figure class="diagram-frame">
               <img src="assets/diagrams/healthcode-architecture.svg" alt="HealthCode architecture diagram" width="1100" height="560" loading="lazy" decoding="async">
-              <figcaption>Deployed architecture: ingestion adapters, PostgreSQL, Express API, and React map/search UI.</figcaption>
+              <figcaption>Deployed architecture: a daily build publishes static files to Cloudflare R2, and one Expo codebase builds the iOS, Android, and web apps.</figcaption>
           </figure>
       </div>
     </div>
@@ -98,16 +98,16 @@
 
       <section id="s-solution">
         <h2>Solution</h2>
-        <p>HealthCode normalizes inspection feeds into a PostgreSQL-backed domain model for restaurants, inspections, violations, risk tags, and ingest runs. The React frontend gives users map, search, ranking, and detail workflows while the Express API applies validation, response caps, and privacy-conscious request logging.</p>
-        <p>One search box takes a restaurant name, a neighborhood, or a ZIP code. A neighborhood or ZIP opens a ranked list that can be sorted by lowest or highest concern, most improved, most recent, pest issues, or temperature issues. Near me maps the 100 closest restaurants. Each restaurant page lists its inspections, with every violation shown in plain language next to the official wording.</p>
-        <p>NYC restaurant inspections are the primary staging dataset. A separate Santa Clara adapter discovers facility histories, caches inspection PDFs, and parses major and minor violation sections into the same schema.</p>
+        <p>HealthCode normalizes inspection records into one domain model for restaurants, inspections, violations, and risk tags. A daily job builds that model in PostgreSQL and writes it out as static JSON files, which the apps read from a CDN. One Expo codebase builds the iPhone, Android, and web apps from the same screens, and the web app is live at nyhealthcode.com.</p>
+        <p>The map loads the whole city once, 30,703 restaurants, and clusters them on the device. Pressing a grade in the legend filters the map to it. Tapping a pin opens a card that pulls up into the restaurant's full inspection history, with links to open it in Google Maps or Apple Maps. Search takes a restaurant name, a neighborhood, or a ZIP code. A neighborhood or ZIP opens a ranked list that can be sorted by lowest or highest concern, most improved, most recent, pest issues, or temperature issues. Every violation is shown in plain language next to the city's official wording.</p>
+        <p>The map draws on a self-hosted NYC vector basemap, because OpenStreetMap's tile policy rules out consumer apps loading its tiles. NYC is the live dataset. A separate Santa Clara adapter discovers facility histories, caches inspection PDFs, and parses major and minor violation sections into the same schema.</p>
       </section>
 
       <section id="s-data-flow">
         <h2>Data Flow</h2>
         <figure class="diagram-frame">
             <img src="assets/diagrams/healthcode-flow.svg" alt="HealthCode data flow diagram" width="1100" height="560" loading="lazy" decoding="async">
-            <figcaption>Public source records are preserved, normalized, scored, and exposed through bounded API views.</figcaption>
+            <figcaption>Every day the feed is loaded into an empty database, tagged, and written out as files. Only files that changed are uploaded.</figcaption>
         </figure>
       </section>
 
@@ -119,24 +119,24 @@
                 <p>Each jurisdiction can expose data differently, so ingestion is split into adapters instead of forcing one brittle import path.</p>
             </div>
             <div class="decision-card">
-                <h3>Raw-Row Traceability</h3>
-                <p>Normalized records retain links back to source rows and ingest runs so quality issues can be debugged without guessing.</p>
+                <h3>Static Files Over a Live API</h3>
+                <p>The city publishes new inspections once a day, so the apps read files from a CDN in place of an always-on Express API and database. No visitor request waits on a database.</p>
             </div>
             <div class="decision-card">
-                <h3>Safer Public Search</h3>
-                <p>The API uses parameterized queries, wildcard escaping, query length limits, and control-character rejection before hitting search endpoints.</p>
+                <h3>One Map File for the City</h3>
+                <p>The old map asked the API for tiles capped at 250 restaurants each, which dropped restaurants in dense Midtown views. The apps now load one 4.1 MB file, 1.1 MB compressed, and cluster it on the device.</p>
             </div>
             <div class="decision-card">
-                <h3>Map-Friendly Responses</h3>
-                <p>Map and ranking endpoints are shaped for bounded responses, cached behavior, and frontend scanning rather than unlimited exports.</p>
+                <h3>Search on the Device</h3>
+                <p>Restaurant and neighborhood search runs over the map file and the neighborhood list on the device, with the same matching, order, and limits the API search used.</p>
             </div>
         </div>
       </section>
 
       <section id="s-operations-and-reliability">
         <h2>Operations And Reliability</h2>
-        <p>The workflow uses GitHub Actions for migrations, sample ingest, risk backfill, tests, and frontend build checks. Scheduled staging checks verify the public frontend and API health every 30 minutes, with deeper database-backed smoke checks on demand. Render runs a daily NYC ingestion job that pulls incrementally and runs a full reconciliation weekly. A separate workflow runs migrations, ingestion, and risk backfill against staging on demand.</p>
-        <p>The public API sets a separate rate limit for each kind of request, from 30 map requests a minute up to 300 requests a minute in total per client. Map responses stop at 500 restaurants. Two health endpoints report whether the API and the database are up. Request logs keep a hashed client IP and never store the raw IP or the search text. The recorded checks were 15 passing adapter tests and passing staging smoke checks across Netlify, Render, and Neon.</p>
+        <p>A GitHub Actions workflow runs every day. It loads NYC Open Data into an empty PostgreSQL database, builds the files, and publishes them to Cloudflare R2. The publisher uploads only new and changed files and writes its manifest last, so the next run repairs an interrupted one. It refuses to delete more than 10% of the files without an explicit flag.</p>
+        <p>Cloudflare serves the files from data.nyhealthcode.com with Brotli compression and ETags. The apps recheck the map file with a conditional request and download it again only when it has changed. The same build writes a sitemap of every restaurant, ZIP code, and neighborhood page, 30,962 URLs in all, and a Netlify edge function gives each page its own title, description, canonical URL, and link-preview tags from the same files.</p>
       </section>
 
       <section id="s-recent-engineering">
@@ -147,12 +147,16 @@
                 <p>NYC Open Data issues new row IDs on every fetch, so each full run appended another copy of the dataset, reaching 7.6 million rows and 20 GB (93.5% of the database). The fix keeps one current snapshot of raw rows and adds cache headers to the nine read endpoints.</p>
             </div>
             <div class="decision-card">
-                <h3>Self-Hosted Basemap</h3>
-                <p>OpenStreetMap's tile policy rules out consumer apps loading its tiles, so the maps now use a bundled NYC vector basemap (Protomaps PMTiles, zoom 0 to 14) that scripts extract and verify.</p>
+                <h3>Revised Inspections Showing Twice</h3>
+                <p>When the city revised an inspection, the old version stayed, so one cafe showed two inspections on the same day, scored 20 and 5. Staging held 4,325 such old versions. Each run now deletes inspections and violations that a newer version replaced.</p>
             </div>
             <div class="decision-card">
-                <h3>Mobile App</h3>
-                <p>An NYC-only React Native (Expo) app for iOS and Android runs on the same API, with native maps, on-device clustering, grade and cuisine filters, search, inspection history, and rankings. It has preview and production build profiles but no app-store release yet.</p>
+                <h3>Risk Labels That Named the Wrong Problem</h3>
+                <p>About 1 in 4 keyword-inferred risk labels named the wrong problem. A missing pest control contract showed as a premises issue, and a cooling violation as a hot-holding issue. Eighteen NYC codes now have their own rules, rat violations get a tag, and a test checks the label for each of those official texts.</p>
+            </div>
+            <div class="decision-card">
+                <h3>Grades as Subway Bullets</h3>
+                <p>Grade badges are drawn like NYC subway route bullets, in the MTA's own line colors. The C orange is darkened by the smallest amount that gives its white letter a 3:1 contrast ratio.</p>
             </div>
         </div>
       </section>
@@ -162,17 +166,16 @@
       <section class="evidence-panel">
           <h2>Stack</h2>
           <ul class="case-tag-list">
-              <li>React</li>
-              <li>Vite</li>
+              <li>React Native / Expo</li>
+              <li>React Native Web</li>
               <li>Leaflet</li>
               <li>Protomaps PMTiles</li>
-              <li>React Native / Expo</li>
-              <li>Express</li>
+              <li>Supercluster</li>
+              <li>Node.js</li>
               <li>PostgreSQL</li>
-              <li>Netlify</li>
-              <li>Render</li>
-              <li>Neon</li>
               <li>GitHub Actions</li>
+              <li>Cloudflare R2</li>
+              <li>Netlify</li>
           </ul>
       </section>
     </aside>
