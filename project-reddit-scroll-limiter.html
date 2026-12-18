@@ -84,7 +84,7 @@
       <div class="screenshot-grid">
           <figure class="screenshot-frame">
               <img src="assets/projects/reddit-scroll-limiter.webp" style="view-transition-name: shot-reddit" alt="Reddit Scroll Limiter settings popup" width="1280" height="800" decoding="async" fetchpriority="high">
-              <figcaption>Chrome extension popup with post limits, break length, snooze, feed rules, and warning controls.</figcaption>
+              <figcaption>Chrome extension popup with post limits, break length, snooze, feed rules, warning, and break link controls.</figcaption>
           </figure>
           <figure class="screenshot-frame">
               <img src="assets/projects/reddit-scroll-limiter-break.webp" alt="Reddit Scroll Limiter break message on Reddit" width="1280" height="800" loading="lazy" decoding="async">
@@ -103,8 +103,8 @@
 
       <section id="s-solution">
         <h2>Solution</h2>
-        <p>Reddit Scroll Limiter injects a content script into modern Reddit, old Reddit, new Reddit, and sh.reddit.com. It watches feed posts in the page, tracks viewed-post and optional time limits, and shows a break UI when the session reaches the configured boundary. The popup exposes the controls a user needs day to day: post limit, break length, reset window, snooze amount, warning threshold, feed allowlist/blocklist rules, and temporary disable options.</p>
-        <p>Each post counts once. The script identifies a post by the ID in its comments permalink, or by a stable element ID where there is no link, and counts it when at least half of it is on screen (IntersectionObserver). A MutationObserver picks up new posts as Reddit loads more of the feed. Session state follows the route, so the home feed, Popular, each subreddit and search are tracked separately, and opening a post's comments never counts toward the limit.</p>
+        <p>Reddit Scroll Limiter injects a content script into modern Reddit, old Reddit, new Reddit, and sh.reddit.com. It watches feed posts in the page, tracks viewed-post and optional time limits, and shows a break UI when the session reaches the configured boundary. The popup exposes the controls a user needs day to day: post limit, break length, reset window, snooze amount, warning threshold, feed allowlist/blocklist rules, an optional break link, and an on/off switch. Settings save as they change and apply to open Reddit tabs without a reload.</p>
+        <p>Each post counts once. The script identifies a post by the ID in its comments permalink, or by a stable element ID where there is no link, and counts it when at least half of it is on screen (IntersectionObserver). A MutationObserver picks up new posts as Reddit loads more of the feed. Every counted feed draws from one shared session, so the home feed and its sorts, Popular, each subreddit, multireddits, custom feeds and search all add to the same limit, and a post seen on two feeds still counts once. Opening a post's comments never counts toward the limit.</p>
       </section>
 
       <section id="s-architecture">
@@ -128,7 +128,7 @@
         <div class="decision-grid">
             <div class="decision-card">
                 <h3>Local-First Privacy</h3>
-                <p>Settings and session state use Chrome storage. The extension does not collect analytics, transmit browsing data, use remote scripts, or send Reddit content to a server.</p>
+                <p>Settings and session state use Chrome storage, and storage is the only permission. Version 1.0.2 dropped the tabs permission and with it Chrome's "Read your browsing history" install warning. The extension does not collect analytics, transmit browsing data, use remote scripts, or send Reddit content to a server.</p>
             </div>
             <div class="decision-card">
                 <h3>Feed-Aware Rules</h3>
@@ -140,14 +140,14 @@
             </div>
             <div class="decision-card">
                 <h3>Modern And Old Reddit</h3>
-                <p>The content script supports current Reddit surfaces and old Reddit, using an in-feed break card where possible with an overlay fallback where needed.</p>
+                <p>The break dialog mounts in a shadow root with its own styles, so Reddit's page CSS cannot restyle it on modern or old Reddit. It reads the page background and switches to a dark palette on dark Reddit.</p>
             </div>
         </div>
       </section>
 
       <section id="s-release-and-validation">
         <h2>Release And Validation</h2>
-        <p>The repository includes build and validation scripts for the Chrome Web Store package, static syntax checks, UI smoke tests, runtime smoke tests, release readiness checks, and live Reddit testing notes. The static checks were recorded as passing on June 8, 2026. Version 1.0.1 is published on the Chrome Web Store, last updated June 8, 2026, with a privacy disclosure that it does not collect or use user data.</p>
+        <p>The repository includes build and validation scripts for the Chrome Web Store package, static syntax checks, UI smoke tests, runtime smoke tests, release readiness checks, and live Reddit testing notes. The static, runtime and UI smoke checks pass on version 1.0.2, which is published on the Chrome Web Store, last updated December 18, 2026, with a privacy disclosure that it does not collect or use user data. The release fixed two 1.0.1 session bugs: resetting a session now ends an active break, and switching a feed to New, Hot or Top no longer skips the limit. The runtime smoke test now reproduces both bugs, so a regression fails the check.</p>
       </section>
     </article>
 
@@ -165,6 +165,7 @@
               <li>Service worker</li>
               <li>IntersectionObserver</li>
               <li>MutationObserver</li>
+              <li>Shadow DOM</li>
               <li>Chrome Web Store</li>
           </ul>
       </section>
@@ -172,11 +173,13 @@
       <section class="evidence-panel">
           <h2>Highlights</h2>
           <ul>
+              <li>One post limit shared across all of Reddit.</li>
               <li>Adjustable post and optional time limits.</li>
               <li>Configurable break length and reset window.</li>
+              <li>Break screen with a live countdown that follows Reddit's light or dark theme.</li>
+              <li>Optional break link, such as a to-do list, offered as the way out.</li>
               <li>Warning banner before lockout.</li>
               <li>Subreddit allowlist and blocklist modes.</li>
-              <li>Temporary disable controls for a session, an hour, or the current feed.</li>
           </ul>
       </section>
     </aside>
