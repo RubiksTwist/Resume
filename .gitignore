@@ -5,5 +5,9 @@ Desktop.ini
 .vscode/
 *.log
 
-# Content that is kept on disk but is not part of the site. See AGENTS.md.
+# Content that is kept on disk but is not part of the site.
 _parked/
+
+# Agent files stay on disk and out of this public repository.
+.claude/
+AGENTS.md
