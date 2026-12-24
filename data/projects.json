@@ -63,7 +63,7 @@
     "id": "ehs-intel",
     "name": "EHS Intel Platform",
     "type": "Compliance intelligence stack",
-    "description": "A DB-first compliance intelligence system with PostgreSQL ingestion, FastAPI/MCP tools, and a streaming AI interface for company risk briefs.",
+    "description": "A DB-first compliance intelligence system: federal OSHA, DOL Wage and Hour and EPA records, loaded into PostgreSQL by a nightly job and served to AI clients as read-only MCP tools for facility briefs.",
     "detailPage": "project-ehs-intel.html",
     "screenshot": "assets/projects/ehs-intel-brief.webp"
   },
