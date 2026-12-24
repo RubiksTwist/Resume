@@ -1,6 +1,6 @@
 <svg width="1100" height="560" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
   <title id="title">Threatdle request flow</title>
-  <desc id="desc">The browser asks GET /api/today for the day's opening clues, then sends its whole guess list to POST /api/guess after each guess. Both functions read today's case on the server. A finished game writes one record to Netlify Blobs. A request for another day returns 409, and a bad guess list returns 400.</desc>
+  <desc id="desc">The browser asks GET /api/today for the day's opening clues, then sends its whole guess list to POST /api/guess after each guess. Both routes run in one Cloudflare Worker and read today's case on the server. A finished game writes one row to Cloudflare D1. A request for another day returns 409, and a bad guess list returns 400.</desc>
   <rect width="1100" height="560" fill="#f7faf9"/>
   <text x="40" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">Threatdle Request Flow</text>
   <g font-family="Arial" fill="#10251f">
@@ -29,8 +29,8 @@
     <text x="330" y="492" font-size="14">Rows + next clue</text>
 
     <rect x="580" y="380" width="220" height="120" rx="10" fill="#f1edf8" stroke="#b1a2cf"/>
-    <text x="600" y="420" font-size="18" font-weight="700">Netlify Blobs</text>
-    <text x="600" y="448" font-size="14">One record per finish</text>
+    <text x="600" y="420" font-size="18" font-weight="700">Cloudflare D1</text>
+    <text x="600" y="448" font-size="14">One row per finish</text>
     <text x="600" y="470" font-size="14">Count, rank, chart</text>
 
     <rect x="850" y="380" width="220" height="120" rx="10" fill="none" stroke="#9aa5a2" stroke-dasharray="7 6"/>
