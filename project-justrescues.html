@@ -85,19 +85,19 @@
       <h2>Screenshots</h2>
       <div class="screenshot-grid">
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/justrescues-home.webp" style="view-transition-name: shot-justrescues" alt="Just Rescues homepage reading Rescue Furry Friends Across New York, with a search bar for breed, species, age, size and gender, a row of shortcuts that starts with Cats and Kittens, and a count of 2,464 pets" width="1440" height="1000" decoding="async" fetchpriority="high">
-              <figcaption>The homepage on November 30, 2026. A search starts from breed, species, age, size or gender across every listed rescue.</figcaption>
+              <img src="assets/projects/justrescues-home.webp" style="view-transition-name: shot-justrescues" alt="Just Rescues homepage in its holiday colors, reading Rescue Furry Friends Across New York on a gold ornament, with a search bar for breed, species, age, size and gender, a row of shortcuts that starts with Cats and Kittens, and a count of 2,566 pets" width="1440" height="1000" decoding="async" fetchpriority="high">
+              <figcaption>The homepage on December 24, 2026. A search starts from breed, species, age, size or gender across every listed rescue.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/justrescues-results.webp" alt="Search results filtered to cats and kittens, showing 139 cats as cards with a photo, the rescue's name, traits and an Updated yesterday label" width="1440" height="1000" loading="lazy" decoding="async">
-              <figcaption>A search for kittens on November 30, 2026. Each card names its rescue and says when the listing was last updated.</figcaption>
+              <img src="assets/projects/justrescues-results.webp" alt="Search results filtered to cats and kittens, showing 128 cats as cards with a photo, the rescue's name, traits and an Updated yesterday label" width="1440" height="1000" loading="lazy" decoding="async">
+              <figcaption>A search for kittens on December 24, 2026. Each card names its rescue and says when the listing was last updated.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/justrescues-pet-detail.webp" alt="A kitten's page with the rescue's photo and description, a notice reading Listed as available, last checked November 29, 2026, and buttons to confirm availability and apply or view the original listing" width="1440" height="1000" loading="lazy" decoding="async">
+              <img src="assets/projects/justrescues-pet-detail.webp" alt="A kitten's page with the rescue's photo, a notice reading Listed as available, last checked December 23, 2026, buttons to confirm availability and apply or view the original listing, the kitten's facts, and the start of the rescue's description" width="1440" height="1000" loading="lazy" decoding="async">
               <figcaption>Every pet page says when the listing was last checked and sends the adopter to the rescue to confirm and apply. Just Rescues takes no applications.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/justrescues-phone.webp" alt="The same kitten's page at phone width, with the photo above the rescue name, the breed and location, the availability notice and the apply button" width="780" height="1688" loading="lazy" decoding="async">
+              <img src="assets/projects/justrescues-phone.webp" alt="The same kitten's page at phone width, with the photo above the rescue name, the breed and location, the availability notice, and the kitten's age, sex and weight" width="780" height="1688" loading="lazy" decoding="async">
               <figcaption>The same page on a 390px-wide phone screen.</figcaption>
           </figure>
       </div>
@@ -115,20 +115,22 @@
         <h2>Solution</h2>
         <p>Just Rescues publishes one searchable catalog of adoptable dogs and cats from rescues that have been reviewed. Visitors filter by breed, species, age, size and sex, see which rescue lists each pet and when it was last checked, and go to the rescue's own listing or application to confirm and apply.</p>
         <p>Cats joined the catalog on November 25, 2026. Each pet now carries its species from collection through to the public site, and rescues that list cats publish them next to their dogs. The homepage shortcuts start with Cats and Kittens.</p>
-        <p>Every pet page shows when the listing was last checked, such as "Listed as available, last checked November 29, 2026," and marks the description as written by the rescue. Visitors can save pets to a favorites list that stays in their own browser, so the site needs no accounts.</p>
+        <p>Every pet page shows when the listing was last checked, such as "Last checked December 23, 2026," and marks the description as provided by the rescue. Visitors can save pets to a favorites list that stays in their own browser, so the site needs no accounts.</p>
+        <p>Every public page carries structured data for search engines. After each release, the site tells IndexNow which pages changed in ways a search engine would index.</p>
       </section>
 
       <section id="s-one-pipeline-per-rescue">
         <h2>One Pipeline Per Rescue</h2>
         <p>Just Rescues has no single generic connector. Every rescue begins at its own public adoption page and has a tailored collection procedure, expected catalog shape, allowed hosts, pagination behavior, identity checks, request budget, fixtures, and quarantine rules.</p>
-        <p>That means the platform can follow the workflow a rescue already maintains: direct plain HTML and rescue-authored JSON; Squarespace, Webflow, Drupal, WordPress, and Wix catalogs; or official embedded systems such as Shelterluv, Petfinder, Adopt-a-Pet, Petstablished/Wagtopia, 24PetConnect, ShelterBuddy, Adopets, and RescueGroups. A shared vendor parser can help read a particular technical shape, but it never turns that vendor into an independent source of truth.</p>
+        <p>That means the platform can follow the workflow a rescue already maintains: direct plain HTML and rescue-authored JSON; Squarespace, Webflow, Drupal, WordPress, and Wix catalogs; or official embedded systems such as Shelterluv, Petfinder, Adopt-a-Pet, Petstablished/Wagtopia, 24PetConnect, ShelterBuddy, and Adopets. A shared vendor parser can help read a particular technical shape, but it never turns that vendor into an independent source of truth.</p>
+        <p>Some rescues list their pets on pages that carry no description. For those rescues, the run also reads each pet's public Petfinder profile or 24PetConnect detail page to get the rescue's own bio. The rescue's catalog alone still decides which pets are listed and available.</p>
       </section>
 
       <section id="s-collection-and-publication-flow">
         <h2>Collection and Publication Flow</h2>
         <figure class="diagram-frame">
-            <img src="assets/diagrams/justrescues-flow.svg" alt="Just Rescues collection flow from rescue-owned sites through source-specific validation into a static public catalog" width="1100" height="560" loading="lazy" decoding="async">
-            <figcaption>Different public catalog shapes converge only after rescue-specific validation and review.</figcaption>
+            <img src="assets/diagrams/justrescues-flow.svg" alt="Just Rescues collection flow from rescue-owned sites through source-specific checks into a static public catalog, with unusual runs held one night and failed runs kept out" width="1100" height="560" loading="lazy" decoding="async">
+            <figcaption>Different public catalog shapes converge only after rescue-specific checks.</figcaption>
         </figure>
       </section>
 
@@ -141,15 +143,15 @@
             </div>
             <div class="decision-card">
                 <h3>Fail-Closed Freshness</h3>
-                <p>Failed, incomplete, or structurally changed runs quarantine instead of silently removing pets or replacing a known-good catalog.</p>
+                <p>A failed run publishes nothing. An incomplete or structurally changed run is held one night, and the next complete run decides what publishes. A partial run never removes a pet.</p>
             </div>
             <div class="decision-card">
                 <h3>Static Public Delivery</h3>
-                <p>An approved export produces versioned static catalog files searched in the browser, avoiding a public database or always-on catalog API.</p>
+                <p>An approved export produces versioned static catalog files that the browser searches, so the catalog needs no database or API. The one piece of server code, a Cloudflare Worker, records anonymous clicks through to rescues in a D1 table.</p>
             </div>
             <div class="decision-card">
                 <h3>Photo and Privacy Boundary</h3>
-                <p>Pet photos remain on their original hosts. The public release contains external HTTPS image references, not copied image bytes or private operating data.</p>
+                <p>Pet photos remain on their original hosts. The public release contains external HTTPS image references, not copied image bytes or private operating data. A click record keeps no cookies, IP address or search terms.</p>
             </div>
         </div>
       </section>
@@ -160,20 +162,22 @@
             <img src="assets/diagrams/justrescues-architecture.svg" alt="Just Rescues diagram separating private collection operations from the public static website" width="1100" height="560" loading="lazy" decoding="async">
             <figcaption>Collection evidence and operational controls remain private; visitors receive only the approved catalog, freshness context, and direct rescue handoffs.</figcaption>
         </figure>
-        <p>The operator gets a private, read-only health view of every source. For each rescue it shows the last attempt and last complete publication, requests and bytes against their ceilings, and the reason a run stopped. That reason is reduced to one plain label, such as throttled, changed access route, parser drift, or quality-check quarantine. The view answers only on the operator's own machine. Any other visitor gets a 404, and the public site has no link to it.</p>
+        <p>The operator gets a private dashboard for every source. For each rescue it shows the last attempt and last complete publication, requests and bytes against their ceilings, and the reason a run stopped. That reason is reduced to one plain label, such as throttled, public route changed, parser drift, or quarantined. A review queue lets the operator approve, reject or retry a held run, and one button publishes the approved catalog without running collectors. The dashboard listens only on the collection host's loopback address. Tailscale Serve makes it reachable from the operator's private network and nowhere else, and the public site has no link to it.</p>
       </section>
 
       <section id="s-reliability-in-a-human-context">
         <h2>Reliability in a Human Context</h2>
-        <p>Collection runs within set limits and at a set pace, with source-specific completeness checks and offline fixture replay for safe parser development. Each source is read only from its allowed hosts, within a request and byte budget, with images blocked during collection and a global stop switch over every source.</p>
-        <p>Before a run can publish, source-level quality gates check it. A run is held back when its pet count swings sharply from the rescue's usual count, when the parser stops matching the page, when the site returns a block or challenge page, when listings repeat identical content or lose their links, or when pagination or the run's manifest is incomplete. A held run is quarantined and the last good catalog stays in place.</p>
+        <p>Collection runs within set limits and at a set pace, with source-specific completeness checks and offline fixture replay for safe parser development. Each source is read only from its allowed hosts, within a hard request budget, with images blocked during collection and a global stop switch over every source. A browser page heavier than its byte budget still publishes, with a warning on the run.</p>
+        <p>Before a run can publish, source-level quality gates check it. A run publishes nothing, and the last good catalog stays in place, when the site returns a block or challenge page, when it receives image bytes or a request leaves its allowed hosts, or when a rescue that had pets comes back empty. An unusual run waits one night instead. That covers a sharp swing in pet count, fewer than half of the records passing validation, incomplete pagination, or a changed page structure. The held run hides nothing. The next complete run publishes if it looks routine or agrees in size with the held run.</p>
+        <p>If Petfinder challenges a profile read, the run stops reading profiles and publishes its catalog with the bios it already read. A pet whose profile it did not reach keeps its last bio.</p>
         <p>A pet that stops appearing changes its public availability only after complete, successful runs confirm it. A failed run does not make a rescue's pets disappear. The rescue gives the final answer on every pet, and the site sends people there for it.</p>
       </section>
 
       <section id="s-live-daily-operation">
         <h2>Live Daily Operation</h2>
         <p>Since November 23, 2026, a dedicated Linux host collects every day at midnight and publishes a site release at noon (Eastern) under systemd timers. The dispatcher paces sources through the day and resumes the same batch after a restart. It retries a transient failure once after a 30-minute cool-down, but never retries rate limits, access denials, connector drift, or quarantines. It also closes runs left open by a collector that died.</p>
-        <p>The release published on November 29, 2026 lists 41 rescues and 2,464 pets, 1,517 dogs and 947 cats, with 5,478 pet pages. On November 30, 2026, 579 of the collection codebase's 582 tests passed on Windows. The other 3 run the Linux host's daily script and need Linux.</p>
+        <p>Each release goes to the public GitHub repository and, since December 18, 2026, to the Cloudflare Worker that serves the site. A release counts as done only once the Worker serves it. At 12:30 PM, a check emails the operator about any rescue that has stopped publishing or has lost descriptions it had. At 3 PM, a compressed copy of the catalog database goes to Google Drive with a checksum.</p>
+        <p>The release published on December 23, 2026 lists 41 rescues and 2,566 pets, 1,649 dogs and 917 cats, with 7,535 pet pages. On December 24, 2026, 675 of the collection codebase's 676 tests passed on Linux. The one failure is a browser test that still expects the pet page title used before December 18.</p>
       </section>
     </article>
 
@@ -185,7 +189,8 @@
               <li>SQLite</li>
               <li>Static JSON catalog</li>
               <li>Browser-side search</li>
-              <li>Netlify</li>
+              <li>Cloudflare Workers</li>
+              <li>Cloudflare D1</li>
               <li>Playwright</li>
               <li>systemd timers</li>
               <li>Rescue-specific pipelines</li>

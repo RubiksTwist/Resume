@@ -11,7 +11,7 @@
   {
     "id": "justrescues",
     "name": "Just Rescues",
-    "type": "Rescue-dog discovery platform",
+    "type": "Rescue pet discovery platform",
     "description": "A static-first discovery product that adapts to rescue-specific public catalog workflows, surfaces listing freshness, and directs adopters to each rescue's own process.",
     "liveUrl": "https://www.justrescues.com/",
     "detailPage": "project-justrescues.html",
