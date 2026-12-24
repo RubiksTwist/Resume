@@ -44,7 +44,7 @@
     "id": "threatdle",
     "name": "Threatdle",
     "type": "Live cybersecurity game",
-    "description": "A daily threat-intelligence deduction game that turns ATT&CK, MISP, and curated attack-flow data into server-validated browser puzzles.",
+    "description": "A daily guessing game about real hacking cases, built from MITRE ATT&CK groups and vendor threat reports, with every guess checked on the server.",
     "liveUrl": "https://threatdle.com",
     "detailPage": "project-threatdle.html",
     "screenshot": "assets/projects/threatdle.png",
