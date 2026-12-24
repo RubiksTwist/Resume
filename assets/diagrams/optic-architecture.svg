@@ -1,12 +1,12 @@
 <svg width="1100" height="560" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
   <title id="title">OPTIC architecture</title>
-  <desc id="desc">OPTIC architecture showing reports from six vendors, extraction by pattern matching and GLM 5.3 Flash with code checks, PostgreSQL, the public site with a database snapshot, and a read-only MCP server with five tools.</desc>
+  <desc id="desc">OPTIC architecture showing reports from 24 vendors, extraction by pattern matching and language models with code checks, PostgreSQL, the public site with a database snapshot, and a read-only MCP server with five tools.</desc>
   <rect width="1100" height="560" fill="#f7faf9"/>
   <text x="52" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">OPTIC / OPTICLab Architecture</text>
   <g font-family="Arial" fill="#10251f">
-    <rect x="55" y="160" width="170" height="110" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/><text x="84" y="203" font-size="18" font-weight="700">Vendor Reports</text><text x="84" y="231" font-size="14">Six vendors,</text><text x="84" y="252" font-size="14">3,637 reports</text>
+    <rect x="55" y="160" width="170" height="110" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/><text x="84" y="203" font-size="18" font-weight="700">Vendor Reports</text><text x="84" y="231" font-size="14">24 vendors,</text><text x="84" y="252" font-size="14">7,500+ reports</text>
     <rect x="275" y="160" width="170" height="110" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/><text x="309" y="203" font-size="18" font-weight="700">Archive</text><text x="309" y="231" font-size="14">HTML + metadata</text><text x="309" y="252" font-size="14">source capture</text>
-    <rect x="495" y="160" width="170" height="110" rx="10" fill="#fff4df" stroke="#d9b76f"/><text x="520" y="203" font-size="18" font-weight="700">Hybrid Extractor</text><text x="520" y="231" font-size="14">Patterns + GLM 5.3</text><text x="520" y="252" font-size="14">Flash, code gates</text>
+    <rect x="495" y="160" width="170" height="110" rx="10" fill="#fff4df" stroke="#d9b76f"/><text x="520" y="203" font-size="18" font-weight="700">Hybrid Extractor</text><text x="520" y="231" font-size="14">Patterns + LLMs,</text><text x="520" y="252" font-size="14">code gates</text>
     <rect x="715" y="160" width="170" height="110" rx="10" fill="#f1edf8" stroke="#b1a2cf"/><text x="756" y="203" font-size="18" font-weight="700">PostgreSQL</text><text x="756" y="231" font-size="14">Mentions, entities,</text><text x="756" y="252" font-size="14">relationships</text>
     <rect x="935" y="160" width="120" height="110" rx="10" fill="#edf7f0" stroke="#92bd9c"/><text x="956" y="203" font-size="18" font-weight="700">OPTICLab</text><text x="956" y="231" font-size="14">Public site</text><text x="956" y="252" font-size="14">DB snapshot</text>
   </g>

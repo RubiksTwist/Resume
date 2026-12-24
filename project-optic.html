@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>OPTIC / OPTICLab Case Study - Alex Cheung</title>
-<meta name="description" content="OPTIC is a threat-intelligence database for AI agents. It holds 4,411 reports from seven security vendors and ties every finding to the sentence it came from.">
+<meta name="description" content="OPTIC is a threat-intelligence database for AI agents. It holds over 7,500 reports from 24 security vendors and ties each finding to the sentence it came from.">
 <meta name="author" content="Alex Cheung">
 <meta name="theme-color" content="#dfdedb">
 <link rel="canonical" href="https://www.alexcheung.info/project-optic.html">
@@ -13,7 +13,7 @@
 <meta property="og:description" content="A threat-intelligence database for AI agents that ties every finding to the sentence it came from.">
 <meta property="og:url" content="https://www.alexcheung.info/project-optic.html">
 <meta property="og:image" content="https://www.alexcheung.info/assets/projects/optic.png">
-<meta property="og:image:alt" content="opticlab.net homepage, Threat-intel database for AI agents">
+<meta property="og:image:alt" content="opticlab.net homepage, An open database of hacking groups. Every fact shows its source.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "OPTIC / OPTICLab Case Study",
-  "description": "OPTIC is a threat-intelligence database for AI agents. It holds 4,411 reports from seven security vendors and ties every finding to the sentence it came from.",
+  "description": "OPTIC is a threat-intelligence database for AI agents. It holds over 7,500 reports from 24 security vendors and ties each finding to the sentence it came from.",
   "image": "https://www.alexcheung.info/assets/projects/optic.png",
   "url": "https://www.alexcheung.info/project-optic.html",
   "mainEntityOfPage": "https://www.alexcheung.info/project-optic.html",
@@ -73,7 +73,7 @@
       <a class="btn btn--outline back" href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to work</a>
       <p class="eyebrow">Threat-intelligence database</p>
       <h1>OPTIC / OPTICLab</h1>
-      <p class="case-hero__lead">A threat-intelligence database for AI agents. OPTIC reads 4,411 reports from seven security vendors, stores the actors, malware and techniques they describe, and keeps the sentence behind every finding. Agents query it through OPTIC's own MCP server.</p>
+      <p class="case-hero__lead">A threat-intelligence database for AI agents. OPTIC reads more than 7,500 reports from 24 security vendors, stores the actors, malware and techniques they describe, and keeps the sentence behind every finding. Agents query it through OPTIC's own MCP server.</p>
       <div class="case-actions">
         <a class="btn btn--solid" href="https://opticlab.net" target="_blank" rel="noopener">Live product</a>
         <a class="btn btn--outline" href="https://github.com/RubiksTwist/opticLab" target="_blank" rel="noopener">GitHub</a>
@@ -87,12 +87,12 @@
       <h2>Screenshots</h2>
       <div class="screenshot-grid">
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/optic.webp" style="view-transition-name: shot-optic" alt="opticlab.net homepage headed Threat-intel database for AI agents, above an agent session where the OPTIC MCP server answers who_uses for PlugX with a quote from a Sophos report and its link" width="1440" height="1000" decoding="async" fetchpriority="high">
-              <figcaption>The opticlab.net homepage. An agent session asks the OPTIC MCP server who uses PlugX and gets back a vendor quote and link.</figcaption>
+              <img src="assets/projects/optic.webp" style="view-transition-name: shot-optic" alt="opticlab.net homepage headed An open database of hacking groups. Every fact shows its source. It shows 667 sourced answers with OPTIC against 476 with web search on the same 30 questions, and answers Who hacked SolarWinds in 2020 with APT29, quoting Microsoft Security, CrowdStrike, Unit 42 and Google/Mandiant, each under its own name for the group" width="1440" height="1000" decoding="async" fetchpriority="high">
+              <figcaption>The opticlab.net homepage. It answers who hacked SolarWinds with APT29 and quotes four vendors, each under its own name for the group.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/optic-benchmark.webp" alt="OPTIC against web search on 15 questions. Bar charts show total tokens per round, 5.4 million for OPTIC against 11.4 million for web search, and tool calls per round, 63 against 311. A split bar shows 160 supported links found only by OPTIC, 153 by both, and 50 only by web search" width="1440" height="1000" loading="lazy" decoding="async">
-              <figcaption>The benchmark section of the homepage. Two agents answered the same 15 questions, one through OPTIC and one through web search.</figcaption>
+              <img src="assets/projects/optic-benchmark.webp" alt="OPTIC benchmark section headed OPTIC helped both Claude models find more. Bar charts compare four setups. Sourced answers: 667 for OPTIC with Opus 5.6, 583 for OPTIC with Opus 5.5, 476 for Opus 5.6 with web search and 369 for Opus 5.5 with web search. Time: 26 minutes for both OPTIC setups against 40 and 55. Tokens: 5.8 million and 6.5 million with OPTIC against 5.1 million and 8.6 million" width="1440" height="1000" loading="lazy" decoding="async">
+              <figcaption>The benchmark section of the homepage. Claude Opus 5.6 and Opus 5.5 answered the same 30 questions with OPTIC and with web search.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
               <img src="assets/projects/optic-unc3886-report.webp" alt="OPTIC UNC3886 threat model page with an executive summary on Juniper routers, Fortinet appliances and VMware ESXi and vCenter, a note that it was checked against the OPTIC database on Nov 30, 2026, and tags for 13 source articles and 1,658 source-pack artifacts" width="1440" height="1000" loading="lazy" decoding="async">
@@ -100,7 +100,7 @@
           </figure>
           <figure class="diagram-frame">
               <img src="assets/diagrams/optic-architecture.svg" alt="OPTIC architecture diagram" width="1100" height="560" loading="lazy" decoding="async">
-              <figcaption>Vendor reports go through extraction into PostgreSQL. The public site and the MCP server both read from that database.</figcaption>
+              <figcaption>Vendor reports go through extraction into PostgreSQL. The public site and the MCP server read from that database or from its published snapshot.</figcaption>
           </figure>
       </div>
     </div>
@@ -115,7 +115,7 @@
 
       <section id="s-solution">
         <h2>Solution</h2>
-        <p>OPTIC collects reports from seven vendors: Unit 42, Sophos, Cisco Talos, Kaspersky's Securelist, CrowdStrike, Google/Mandiant and Microsoft Security. Code first finds what it can match exactly, such as ATT&amp;CK technique IDs, CVE numbers, file hashes and known names. GLM 5.3 Flash then reads each report and returns the actors, malware, victims, techniques and relationships, with a quote for each item. Code checks every model answer against the report text before anything reaches PostgreSQL.</p>
+        <p>OPTIC collects reports from 24 security vendors. The largest sources are Unit 42, Sophos, Cisco Talos, Kaspersky's Securelist, CrowdStrike, Microsoft Security and Google/Mandiant. Seventeen more, among them Trend Micro, Fortinet, ESET and Proofpoint, were added in December 2026. Code first finds what it can match exactly, such as ATT&amp;CK technique IDs, CVE numbers, file hashes and known names. A language model then reads each report and returns the actors, malware, victims, techniques and relationships, with a quote for each item. Code checks every model answer against the report text before anything reaches PostgreSQL.</p>
       </section>
 
       <section id="s-data-flow">
@@ -135,7 +135,7 @@
             </div>
             <div class="decision-card">
                 <h3>Provenance Labels</h3>
-                <p>Each finding is labeled explicit, derived or inferred. 139,321 findings are stated in the report. 45,313 are inferred, mostly ATT&amp;CK mappings of described behavior, and a reader should check them before relying on them.</p>
+                <p>Each finding is labeled explicit, derived or inferred. About two thirds of findings are stated in the report. About a quarter are inferred, almost all of them ATT&amp;CK mappings of described behavior, and a reader should check them before relying on them.</p>
             </div>
             <div class="decision-card">
                 <h3>Code Checks Every Model Step</h3>
@@ -150,15 +150,15 @@
 
       <section id="s-current-corpus">
         <h2>Current Corpus</h2>
-        <p>The December 12, 2026 release holds 4,411 reports, published from 2005 to December 2026. Unit 42 published 980 of them, Sophos 789, Cisco Talos 669, Kaspersky's Securelist 609, CrowdStrike 507, Google/Mandiant 448 and Microsoft Security 409. The reports yield 204,937 findings, and 204,920 of them keep their source sentence.</p>
-        <p>The corpus also holds 39,719 relationships, 2,700 actors, 8,580 malware families, 4,194 CVEs and 901 ATT&amp;CK technique IDs. The 3,637 reports in the corpus at the end of November were re-extracted with the current pipeline from November 23 to 28, 2026. Kaspersky's Securelist was added in early December.</p>
+        <p>A daily job checks the vendors for new reports and publishes a release whenever the corpus changes. The December 24, 2026 release holds 7,599 reports from 24 vendors, published from 2005 to December 2026. Unit 42 published 1,016 of them, Sophos 795, Cisco Talos 794, Kaspersky's Securelist 632, CrowdStrike 512, Microsoft Security 493 and Google/Mandiant 449. The other 17 vendors published the remaining 2,908. The reports yield 338,813 findings, and 338,796 of them keep their source sentence.</p>
+        <p>The release also holds 53,376 relationships, 2,850 threat actor groups, 12,313 malware families, 4,650 CVEs and 954 ATT&amp;CK technique IDs. From November 23 to 28, 2026, OPTIC re-extracted all 3,621 model-read reports it then held. The other 16 are source packs built by hand. Kaspersky's Securelist was added in early December, and the other 17 vendors on December 21.</p>
       </section>
 
       <section id="s-benchmark">
         <h2>Benchmark Against Web Search</h2>
-        <p>Two agents answered the same 15 pre-registered questions in five rounds. Each question asked which threat actors use a given tool or malware family. One agent queried OPTIC through its MCP tools, and the other searched the web. Both ran Claude Opus 5.5, and a separate checker judged every citation without knowing which side submitted it.</p>
-        <p>OPTIC used 5.4 million tokens against 11.4 million and made 63 tool calls against 311. It found 313 supported actor-to-tool links against 203. Its precision was 94.8% against 92.7% for web search, or 89.1% under the strictest reading. OPTIC was slower, at 37 minutes against 29.</p>
-        <p>Most of the token gap comes from web search re-reading the pages it fetched. Counting fresh tokens alone, OPTIC used 15% fewer. One question, about certutil, accounts for 27 of OPTIC's 110 extra links.</p>
+        <p>In December 2026, Claude Opus 5.6 and Opus 5.5 each answered 30 questions through OPTIC's MCP tools and the same 30 with web search. Each question asked which threat actors use a given tool or malware family. Fifteen questions were new and fifteen repeated November's. The rules were fixed before each test ran, and a separate checker judged every citation without being told the model or the source.</p>
+        <p>With OPTIC, Opus 5.6 found 667 supported actor-to-tool links against 476 with web search, and Opus 5.5 found 583 against 369. The checker accepted 91% to 93% of the answers in all four setups. OPTIC finished the 30 questions in 26 minutes on both models, against 40 and 55 minutes for web search. On Opus 5.5, OPTIC used 25% fewer tokens. On Opus 5.6, it used 14% more, which missed the target set in advance.</p>
+        <p>One question, about the Windows command line (cmd), adds a lot to the lead. Without it, Opus 5.6 found 540 links against 448. A second test on December 24 asked six other kinds of question. OPTIC clearly won one, web search clearly won three, and two were mixed. In November, the first version of the test ran 15 questions on Opus 5.5 alone, and OPTIC found 313 links against 203.</p>
       </section>
 
       <section id="s-published-analysis">
@@ -168,15 +168,17 @@
 
       <section id="s-measuring-extraction-quality">
         <h2>Measuring Extraction Quality</h2>
-        <p>OPTIC picked its extraction model with a reviewed answer key of 36 articles, six from each vendor. In the clean run, Claude Haiku 5.5 scored 89.4 article-level F1 and GLM 5.3 Flash scored 88.4. On the 24 articles never used for tuning, both scored 88.0. Two runs of the same Haiku setup differed by 6 points on the tuning articles, which is more than the gap between the models. Haiku cost about six times as much, so OPTIC uses GLM 5.3 Flash.</p>
-        <p>Inferred ATT&amp;CK mappings were the weakest data. In a hand-graded sample of 80, 41% were correct. On November 29, 2026, Claude Sonnet checked all 54,892 inferred mappings against their quotes, and OPTIC removed 22,735 of them. Across two runs, 83 to 86% of the remaining mappings are correct. Claude Opus graded that sample, so the figure may overstate the check.</p>
-        <p>GLM 5.3 Flash also missed actor-to-software links in sentences that list several tools. A Claude Sonnet link pass over every threat report added 2,995 links for about $295 at list price.</p>
+        <p>OPTIC picked the model for its November re-extraction with a reviewed answer key of 36 articles, six from each of its first six vendors. In the clean run, Claude Haiku 5.5 scored 89.4 article-level F1 and GLM 5.3 Flash scored 88.4. On the 24 articles never used for tuning, both scored 88.0. Two runs of the same Haiku setup differed by 6 points on the tuning articles, which is more than the gap between the models. Haiku cost about six times as much, so the November run used GLM 5.3 Flash.</p>
+        <p>Later reports went to other models. Claude Sonnet 5.5 read most of the Securelist reports and every report from the 17 vendors added in December. Since December 19, the daily job sends new reports to Claude Haiku 5.5 first and falls back to GLM 5.3 Flash. In the December 24 release, GLM 5.3 Flash read 3,780 reports, Claude Sonnet 5.5 read 3,396, Claude Haiku 5.5 read 263 and GPT-6 models read 144.</p>
+        <p>Inferred ATT&amp;CK mappings were the weakest data. In a hand-graded sample of 80, 41% were correct. On November 29, 2026, Claude Sonnet checked all 54,892 inferred mappings against their quotes, and OPTIC removed 22,735 of them. Across two runs, 83 to 86% of the remaining mappings are correct. Claude Opus graded that sample, so the figure may overstate the check. New reports get the same check from the model that reads them.</p>
+        <p>GLM 5.3 Flash also missed actor-to-software links in sentences that list several tools. On November 28, 2026, a Claude Sonnet link pass over every threat report then in the corpus added 2,995 links for about $295 at list price.</p>
       </section>
 
       <section id="s-analyst-tools-over-mcp">
         <h2>Analyst Tools Over MCP</h2>
         <p>OPTIC's MCP server is read-only and has five tools. <code>actor_brief</code> profiles one actor across vendors. <code>who_uses</code> lists the actors that use a malware family, tool, service or CVE. <code>whats_new</code> lists reports since a date. <code>claim_evidence</code> returns every quoted statement that links two named things. <code>report_counts</code> counts the reports per year or quarter that mention a set of names. Every answer cites vendor, date and URL.</p>
-        <p>Vendors track the same actor under different names. OPTIC joins those names into one cluster only when a curated alias or a quoted statement supports it. One APT29 brief condensed 41 reports, about 215,000 tokens, into about 1,150 tokens. On November 25, 2026, the repository passed 703 automated tests.</p>
+        <p>Vendors track the same actor under different names. OPTIC joins two names into one group only when MITRE ATT&amp;CK lists them together, two independent sources say so, or a vendor says so about a name of its own. A model reads each vendor sentence to confirm that it says the names are one group, and a quoted "distinct from" statement blocks the merge. A December rework raised the share of name pairs OPTIC matches in ETDA's threat group cards, a list it never uses, from 37% to 70%. A <a href="https://rubikstwist.github.io/optic-actor-groups/" target="_blank" rel="noopener">public graph</a> shows 899 names in 224 groups, with the vendor sentence behind each link.</p>
+        <p>In a November 2026 test, one APT29 brief condensed 41 reports, about 215,000 tokens, into about 1,150 tokens. On December 24, 2026, OPTIC's main branch passed 1,241 automated tests.</p>
         <figure class="screenshot-frame product-screenshot">
             <img src="assets/projects/optic-actor-brief.webp" alt="OPTIC actor_brief answer for APT29 listing the group's names at each vendor, report coverage by vendor, attribution with a source quote and link from each of four vendors, tools and malware, targeted sectors and countries, identity notes, and the latest reports" width="1280" height="949" loading="lazy" decoding="async">
             <figcaption>An actor_brief answer the local MCP server returned on 2026-11-25, rendered for this page. It drew on 47 reports from 4 vendors and quotes each vendor's attribution.</figcaption>
@@ -192,6 +194,7 @@
               <li>PostgreSQL</li>
               <li>GLM 5.3 Flash</li>
               <li>Claude Sonnet</li>
+              <li>Claude Haiku</li>
               <li>MCP (FastMCP)</li>
               <li>Static site</li>
           </ul>
