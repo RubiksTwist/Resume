@@ -13,7 +13,7 @@
 <meta property="og:description" content="The platform Alex Cheung built to replace Pike13 at The Dog Institute of Williamsburg: a staff portal, customer emails, Square payments, and migrated history.">
 <meta property="og:url" content="https://www.alexcheung.info/project-dog-institute.html">
 <meta property="og:image" content="https://www.alexcheung.info/assets/projects/dog-institute-shop.png">
-<meta property="og:image:alt" content="The Dog Institute customer site listing training packages with prices and visit counts">
+<meta property="og:image:alt" content="The Dog Institute customer site listing curriculum and Play &amp; Train packages with prices, visits and expiry">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,12 +84,12 @@
       <h2>Product Surface</h2>
       <div class="screenshot-grid">
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/dog-institute-shop.webp" style="view-transition-name: shot-dog-institute" alt="The Dog Institute customer site listing training packages with prices, visit counts and a buy button" width="1440" height="1000" decoding="async" fetchpriority="high">
-              <figcaption>The public package page lists each package's price, visits and expiry. Checkout runs through Square. Captured from store.thedoginstitute.com on November 25, 2026.</figcaption>
+              <img src="assets/projects/dog-institute-shop.webp" style="view-transition-name: shot-dog-institute" alt="The Dog Institute customer site listing curriculum and Play and Train packages with prices, visits, expiry and a buy button" width="1440" height="1000" decoding="async" fetchpriority="high">
+              <figcaption>The public package page lists each package's price, visits and expiry. Checkout runs through Square. Captured from store.thedoginstitute.com on December 24, 2026.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/dog-institute-schedule.webp" alt="The Dog Institute class schedule showing Play and Train sessions by day with open spots" width="1440" height="1000" loading="lazy" decoding="async">
-              <figcaption>The public class schedule shows open spots for each session before a customer signs in. Captured the same day.</figcaption>
+              <img src="assets/projects/dog-institute-schedule.webp" alt="The Dog Institute Play and Train schedule: three days this week marked Class ended, then Thursday, December 24 and Monday to Thursday of next week marked No class, Winter holiday" width="1440" height="1000" loading="lazy" decoding="async">
+              <figcaption>The public class schedule needs no sign-in. It shows open Play &amp; Train spots on days that can be booked and marks closed days, like the winter break shown here. Captured the same day.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
               <img src="assets/projects/dog-institute-staff-roster.webp" alt="Staff Classes screen with a month calendar of Play and Train sessions and today's roster of test dogs, each with a leash number, drop-off notes and a Record attendance link" width="1040" height="960" loading="lazy" decoding="async">
@@ -123,27 +123,27 @@
         <div class="decision-grid">
             <div class="decision-card">
                 <h3>Class Day and Check-In</h3>
-                <p>A month calendar shows each Play &amp; Train and Group Class session with spots taken and open. Each roster numbers the dogs for their leashes and shows the guardian's phone, spay or neuter status, and the customer's own drop-off notes and pickup time. Staff confirm arrivals, add walk-in dogs and change capacity. A separate calendar tracks multi-day Board &amp; Train stays.</p>
+                <p>A month calendar shows each Play &amp; Train and Group Class session with spots taken and open. Each roster numbers the dogs for their leashes and shows the guardian's phone, spay or neuter status, and the customer's own drop-off notes and pickup time. Staff confirm arrivals, add walk-in dogs and change capacity. They can cancel a whole class date and restore it later. Cancelling cancels every booking on that date, gives back any visit already used and queues a cancellation email for each customer. A separate calendar tracks multi-day Board &amp; Train stays.</p>
             </div>
             <div class="decision-card">
                 <h3>Attendance That Updates the Balance</h3>
-                <p>Recording attendance takes the visit off the right package in the same step, and a repeat click cannot take a second visit. A dog that attends with no visits left gets a visit owed, not a negative balance. The Unpaid visits screen lists these, and staff can settle one or email a reminder after previewing the exact message.</p>
+                <p>Recording attendance takes the visit off the right package in the same step, and a repeat click cannot take a second visit. A booking takes no visit, so a customer who is eligible for Play &amp; Train can book a class before buying a pass. A dog that attends with no visits left gets a visit owed, not a negative balance, and the next package for that class settles it. The Unpaid visits screen lists these, and staff can settle one or email a reminder after previewing the exact message.</p>
             </div>
             <div class="decision-card">
                 <h3>One Record per Client</h3>
-                <p>Each record holds email addresses and sign-in status, phones, dogs with vaccination and spay or neuter records, a class-history calendar, and every package with each visit used. Staff add or gift a package, deduct or restore a visit with a reason, change an expiry, merge a duplicate sign-up, and download the history as a CSV.</p>
+                <p>Each record opens with staff-only notes, then holds email addresses and sign-in status, phones, dogs with vaccination and spay or neuter records, a class-history calendar, and every package with each visit used. Expired packages show in red. Staff add or gift a package, deduct or restore a visit with a reason, change an expiry, add the client to Square, merge a duplicate sign-up, and download the history as a CSV. A second sign-up that already has a dog cannot merge in the portal, so a reviewed script merges it without changing the ledger.</p>
             </div>
             <div class="decision-card">
                 <h3>Balances at a Glance</h3>
-                <p>Visits remaining lists every active package with visits left and expiry, filtered by service, with quick views for packages expiring within 14 days and those down to one visit.</p>
+                <p>Visits remaining lists every active package with visits left and expiry, filtered by service, with quick views for packages expiring within 14 days, those down to one visit, and expired packages that still have visits.</p>
             </div>
             <div class="decision-card">
                 <h3>A Queue for Decisions</h3>
                 <p>The Review screen holds the calls only a person should make: account access claims, linking a Square customer to a client, vaccination certificates, Board &amp; Train requests, and attendance that still needs a visit. A task appears there only when the portal offers a clear next step.</p>
             </div>
             <div class="decision-card">
-                <h3>Front-Desk Sales</h3>
-                <p>Front-desk sales run on Square. A sale adds the package to a client's account only when the payment is complete, the Square customer is linked to one reviewed client, and every item maps to a known package. Anything else waits in New transactions, where staff can choose the client who paid.</p>
+                <h3>Front-Desk and Square Online Sales</h3>
+                <p>Front-desk sales run on Square. A sale at the front desk or from the institute's Square Online store adds the package to a client's account only when the payment is complete, the Square customer is linked to exactly one client, and every item maps to a known package. Staff make that link, or the platform makes it when the Square customer has the same exact email or phone as one client. Anything else waits in New transactions, where staff can choose the client who paid.</p>
             </div>
         </div>
         <figure class="screenshot-frame product-screenshot">
@@ -154,9 +154,9 @@
 
       <section id="s-email-and-jobs">
         <h2>Email and Daily Jobs</h2>
-        <p>The platform sends its own customer emails, in the institute's branding, in place of the ones Pike13 used to send. The code holds 23 templates. Each notice waits until the booking, payment or grant it describes is saved, then joins a queue, so a failed send can retry without the customer getting it twice.</p>
-        <p>Seven kinds are live. They cover booking and waitlist confirmations, a waitlist spot opening up, Play &amp; Train cancellations, a package ready after payment, a gifted package, and a welcome email. Notices for Group Class, Board &amp; Train, low balances and expiring packages are built on the same queue. Customers choose which of six kinds of notice they get, and staff see those choices on the client record. A Group Class cancellation always goes out.</p>
-        <p>Staff get email too. The front-desk inbox hears about each new dog profile and each new package, with a link to the client record. Scheduled jobs check Square for new payments twice a day, re-check refunds and disputes daily, refresh unlinked Square customers daily, and look for packages about to expire. Every hour, any email still waiting gets another try. A daily digest emails me any system alerts.</p>
+        <p>The platform sends its own customer emails, in the institute's branding, in place of the ones Pike13 used to send. The code holds 24 templates. Each notice waits until the booking, payment or grant it describes is saved, then joins a queue, so a failed send can retry without the customer getting it twice.</p>
+        <p>The queue carries booking and waitlist confirmations, a waitlist spot opening up, Play &amp; Train and Group Class cancellations, Board &amp; Train bookings, a package ready after payment, a gifted package, a welcome email, low-balance and expiring-package notices, and unpaid-visit reminders. Customers choose which of six kinds of notice they get, and staff see those choices on the client record. A Group Class cancellation always goes out.</p>
+        <p>Staff get email too. The front-desk inbox hears about each new dog profile and each new package, with a link to the client record, and about each Board &amp; Train request. Scheduled jobs check Square for new payments twice a day, re-check refunds and disputes daily, refresh unlinked Square customers daily, and look for packages about to expire. Most emails go out as soon as their action is saved, and four times a day a job sends any still waiting. A daily digest emails me any system alerts, and a health check outside the platform runs every hour and emails me about any new problem.</p>
         <figure class="screenshot-frame product-screenshot">
             <img src="assets/projects/dog-institute-emails.webp" alt="Three customer emails in The Dog Institute branding, addressed to a test guardian: a Play and Train booking confirmation, a package-ready notice after payment, and an unpaid-visit reminder" width="1440" height="800" loading="lazy" decoding="async">
             <figcaption>Three of the real templates, filled with made-up test data and rendered for this page.</figcaption>
@@ -165,12 +165,12 @@
 
       <section id="s-payments-and-fees">
         <h2>Payments and Fees</h2>
-        <p>Square is the payment authority. Customers buy packages online through Square checkout, and staff sell at the front desk on Square. The platform keeps the package-and-visit ledger. It ties each Square payment, refund and order to the customer's purchases, remaining visits, deductions and history, so staff get an auditable view of every balance.</p>
+        <p>Square is the payment authority. Customers buy packages online through Square checkout, and staff sell at the front desk on Square. A sale from the institute's Square Online store can grant a package too. The platform keeps the package-and-visit ledger. It ties each Square payment, refund and order to the customer's purchases, remaining visits, deductions and history, so staff get an auditable view of every balance. When Square reports a completed refund or a chargeback, the package that sale paid for is restricted and goes to staff review.</p>
         <p>In September 2026 card processing cost 14.6% of sales on the old processor. It runs about 3% on Square. At that month's volume, that is about $6,900 a month less. Square's measured rate on the institute's card payments from January to November 2026 was 2.98%.</p>
         <p>Before trusting those figures, I checked the history they rest on. 99 months of processor statements, from August 2018 to October 2026, match Pike13's sales records to within 0.07%.</p>
         <figure class="diagram-frame">
-            <img src="assets/diagrams/dog-institute-ledger.svg" alt="Payment flow from the customer portal and front desk through Square into one package ledger, which also holds imported Pike13 balances and is updated by bookings and check-ins" width="1100" height="560" loading="lazy" decoding="async">
-            <figcaption>Every sale, booking and check-in writes to the same ledger, so staff and customers see the same balance. Payments that do not match go to staff review.</figcaption>
+            <img src="assets/diagrams/dog-institute-ledger.svg" alt="Payment flow from the customer portal and front desk through Square into one package ledger, which also holds imported Pike13 balances and is updated by attendance" width="1100" height="560" loading="lazy" decoding="async">
+            <figcaption>Every sale and every check-in writes to the same ledger, so staff and customers see the same balance. Payments that do not match go to staff review.</figcaption>
         </figure>
       </section>
 
@@ -193,7 +193,7 @@
             </div>
             <div class="decision-card">
                 <h3>One Ledger for Every Channel</h3>
-                <p>Online purchases, front-desk sales, bookings and staff check-ins all write to the same ledger, so staff and the customer always see the same balance.</p>
+                <p>Online purchases, front-desk sales, staff grants and check-ins all write to the same ledger, so staff and the customer always see the same balance. A visit comes off when the dog attends, not when the class is booked.</p>
             </div>
             <div class="decision-card">
                 <h3>Linking Only on a Clear Match</h3>
@@ -205,7 +205,7 @@
             </div>
             <div class="decision-card">
                 <h3>Reviewed Releases Only</h3>
-                <p>Each database migration is approved by checksum before it applies, so only the reviewed version runs. There were 98 by November 24, 2026. That day the unit suite had 695 tests and none failed.</p>
+                <p>Each database migration is approved by checksum before it applies, so only the reviewed version runs. There are 101, and production had applied all of them by December 23, 2026. On December 24 the unit suite ran 1,233 tests and none failed. The 49 tests that need a database were skipped.</p>
             </div>
         </div>
       </section>
