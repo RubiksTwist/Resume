@@ -1,21 +1,21 @@
 <svg width="1100" height="560" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
-  <title id="title">HealthCode architecture</title>
-  <desc id="desc">A nightly GitHub Actions job builds static JSON files from NYC Open Data and publishes them to Cloudflare R2. One Expo codebase builds the iOS, Android and web apps, which read those files from data.nyhealthcode.com.</desc>
+  <title id="title">NYHealthCode.com architecture</title>
+  <desc id="desc">A nightly GitHub Actions job builds static JSON files from NYC Open Data and publishes them to Cloudflare R2. One Expo codebase builds the iOS, Android and web apps, which read those files from data.NYHealthCode.com. A Cloudflare Worker serves the web app at NYHealthCode.com.</desc>
   <rect width="1100" height="560" fill="#f7faf9"/>
-  <text x="52" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">HealthCode Architecture</text>
+  <text x="52" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">NYHealthCode.com Architecture</text>
   <g font-family="Arial" font-size="18" font-weight="700" fill="#10251f">
     <rect x="70" y="145" width="210" height="95" rx="10" fill="#f1edf8" stroke="#b1a2cf"/>
     <text x="100" y="185">NYC Open Data</text><text x="100" y="212" font-size="14" font-weight="400">DOHMH inspections</text>
     <rect x="445" y="145" width="210" height="95" rx="10" fill="#edf7f0" stroke="#92bd9c"/>
     <text x="475" y="185">Nightly build</text><text x="475" y="212" font-size="14" font-weight="400">GitHub Actions job</text>
     <rect x="820" y="145" width="210" height="95" rx="10" fill="#fff4df" stroke="#d9b76f"/>
-    <text x="850" y="185">Cloudflare R2</text><text x="850" y="212" font-size="14" font-weight="400">data.nyhealthcode.com</text>
+    <text x="850" y="185">Cloudflare R2</text><text x="850" y="212" font-size="14" font-weight="400">data.NYHealthCode.com</text>
     <rect x="70" y="340" width="210" height="95" rx="10" fill="#f4f0e8" stroke="#c4ab78"/>
     <text x="100" y="380">Expo codebase</text><text x="100" y="407" font-size="14" font-weight="400">One set of screens</text>
     <rect x="445" y="340" width="210" height="95" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/>
     <text x="475" y="380">iOS + Android</text><text x="475" y="407" font-size="14" font-weight="400">React Native app</text>
     <rect x="820" y="340" width="210" height="95" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/>
-    <text x="850" y="380">Web app</text><text x="850" y="407" font-size="14" font-weight="400">nyhealthcode.com</text>
+    <text x="850" y="380">NYHealthCode.com</text><text x="850" y="407" font-size="14" font-weight="400">Cloudflare Worker</text>
   </g>
   <g stroke="#52635f" stroke-width="4" fill="none" stroke-linecap="round">
     <path d="M280 192 H445"/><path d="M655 192 H820"/><path d="M280 387 H445"/><path d="M175 435 V490 H925 V435"/><path d="M975 240 V340"/><path d="M870 240 V290 H550 V340"/>

@@ -21,7 +21,7 @@
   },
   {
     "id": "healthcode",
-    "name": "HealthCode",
+    "name": "NYHealthCode.com",
     "type": "Public-health data product",
     "description": "NYC restaurant inspection grades on a map for the web, iPhone, and Android, built from one Expo codebase and read from static files that a daily job publishes to Cloudflare R2.",
     "liveUrl": "https://nyhealthcode.com/",
