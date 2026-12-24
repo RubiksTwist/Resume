@@ -1,14 +1,14 @@
 <svg width="1100" height="560" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
-  <title id="title">HealthCode data flow</title>
-  <desc id="desc">Each night the NYC inspection feed is loaded into an empty Postgres database, tagged by risk rules, and written out as static JSON files. A publisher uploads the changed files to Cloudflare R2, and the apps cluster and search them on the device.</desc>
+  <title id="title">NYHealthCode.com data flow</title>
+  <desc id="desc">Each night the NYC inspection feed is loaded into an empty Postgres database, tagged from a reviewed table of NYC code meanings, and written out as static JSON files. A publisher uploads the changed files to Cloudflare R2, and the apps cluster and search them on the device.</desc>
   <rect width="1100" height="560" fill="#f7faf9"/>
-  <text x="52" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">HealthCode Data Flow</text>
+  <text x="52" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#10251f">NYHealthCode.com Data Flow</text>
   <g font-family="Arial" fill="#10251f">
     <rect x="65" y="150" width="190" height="115" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/><text x="95" y="195" font-size="18" font-weight="700">Official Feed</text><text x="95" y="223" font-size="14">NYC Open Data</text><text x="95" y="244" font-size="14">pulled once a night</text>
     <rect x="315" y="150" width="190" height="115" rx="10" fill="#e8f3ef" stroke="#9ab8ae"/><text x="346" y="195" font-size="18" font-weight="700">Adapter</text><text x="346" y="223" font-size="14">Parse and normalize</text><text x="346" y="244" font-size="14">into one schema</text>
     <rect x="565" y="150" width="190" height="115" rx="10" fill="#fff4df" stroke="#d9b76f"/><text x="596" y="195" font-size="18" font-weight="700">Postgres</text><text x="596" y="223" font-size="14">Empty each night,</text><text x="596" y="244" font-size="14">inside the job</text>
     <rect x="815" y="150" width="190" height="115" rx="10" fill="#f1edf8" stroke="#b1a2cf"/><text x="848" y="195" font-size="18" font-weight="700">Static Files</text><text x="848" y="223" font-size="14">Map, restaurants,</text><text x="848" y="244" font-size="14">rankings, sitemap</text>
-    <rect x="315" y="350" width="190" height="95" rx="10" fill="#f4f0e8" stroke="#c4ab78"/><text x="352" y="388" font-size="18" font-weight="700">Risk Rules</text><text x="352" y="416" font-size="14">Code rules first</text>
+    <rect x="315" y="350" width="190" height="95" rx="10" fill="#f4f0e8" stroke="#c4ab78"/><text x="352" y="388" font-size="18" font-weight="700">Risk Rules</text><text x="352" y="416" font-size="14">NYC code table</text>
     <rect x="565" y="350" width="190" height="95" rx="10" fill="#edf7f0" stroke="#92bd9c"/><text x="596" y="388" font-size="18" font-weight="700">Apps</text><text x="596" y="416" font-size="14">Search on the device</text>
     <rect x="815" y="350" width="190" height="95" rx="10" fill="#e9f3ff" stroke="#9bb8d3"/><text x="848" y="388" font-size="18" font-weight="700">Publisher</text><text x="848" y="416" font-size="14">Uploads changed files</text>
   </g>
