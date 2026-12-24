@@ -81,12 +81,12 @@
       <h2>Product Surface</h2>
       <div class="screenshot-grid">
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/ehs-intel-brief.webp" style="view-transition-name: shot-ehs" alt="EHS Intel brief for United States Steel's Fairless Hills, Pennsylvania site, showing the tool call, coverage by section, data dates, a risk flag and an OSHA inspection table" width="1440" height="1000" decoding="async" fetchpriority="high">
-              <figcaption>A brief the MCP server returned on 2026-11-25 for U.S. Steel's Fairless Hills, PA site, rendered for this page. The call, coverage and data dates come from the same response.</figcaption>
+              <img src="assets/projects/ehs-intel-brief.webp" style="view-transition-name: shot-ehs" alt="EHS Intel brief for United States Steel's Fairless Hills, Pennsylvania site, showing the tool call, coverage by section with the Wage and Hour (WHD) row, data dates, a risk flag and the OSHA inspections by street address" width="1440" height="1000" decoding="async" fetchpriority="high">
+              <figcaption>A brief the MCP server returned on 2026-12-24 for U.S. Steel's Fairless Hills, PA site, rendered for this page. The call, coverage and data dates come from the same response.</figcaption>
           </figure>
           <figure class="diagram-frame">
               <img src="assets/diagrams/ehs-intel-architecture.svg" alt="EHS Intel architecture diagram showing agency data, a nightly pipeline, PostgreSQL, the MCP server and an AI client, with the retired web interface noted" width="1100" height="560" loading="lazy" decoding="async">
-              <figcaption>Agency files load nightly into PostgreSQL. A read-only MCP server answers AI clients over a private network.</figcaption>
+              <figcaption>A nightly job loads agency files into PostgreSQL. A read-only MCP server answers AI clients over a private network.</figcaption>
           </figure>
       </div>
     </div>
@@ -101,7 +101,7 @@
 
       <section id="s-solution">
         <h2>Solution</h2>
-        <p>EHS Intel loads federal bulk data into PostgreSQL every night. That covers OSHA inspections, citations and severe injury reports, OSHA injury logs (ITA), MSHA mine records, EPA ECHO compliance, the EPA facility registry, toxic release reports (TRI), chemical risk plans (RMP) and Superfund. A read-only MCP server answers from that database with four tools. One matches a company name to its sites. One writes the brief for a site. One ranks the sites in a state or industry by a measure such as serious citations, and one lists every site a company runs. Matching and brief writing stay separate, so the match can be checked before anyone draws a conclusion.</p>
+        <p>EHS Intel loads federal bulk data into PostgreSQL. That covers OSHA inspections, citations and severe injury reports, OSHA injury logs (ITA), DOL Wage and Hour (WHD) cases, MSHA mine records, EPA ECHO compliance, the EPA facility registry, toxic release reports (TRI), chemical risk plans (RMP) and Superfund. A job runs every night and reloads each source when it is due, from daily for OSHA to monthly for TRI. RMP and Superfund load from files added by hand. A read-only MCP server answers from that database with four tools. One matches a company name to its sites. One writes the brief for a site. One ranks the sites in a state or industry by a measure such as serious citations, and one lists every site a company runs. Matching and brief writing stay separate, so the match can be checked before anyone draws a conclusion.</p>
       </section>
 
       <section id="s-retrieval-flow">
@@ -114,9 +114,9 @@
 
       <section id="s-what-a-brief-shows">
         <h2>What A Brief Shows</h2>
-        <p>Each section of a brief reports one of three states. It was checked, it was not checked (with a reason), or it failed. A failed or skipped section is never shown as a clean record. Each source also carries the date it was last loaded, so a reader knows how current the answer is. In the example below, TRI and MSHA were skipped because the site has no TRI filings and is not a mine.</p>
+        <p>Each section of a brief reports one of three states. It was checked, it was not checked (with a reason), or it failed. A failed or skipped section is never shown as a clean record. Each source also carries the date it was last loaded, so a reader knows how current the answer is. In the example below, TRI and MSHA were skipped because the site's EPA record lists no TRI ID and the site is not a mine.</p>
         <figure class="screenshot-frame product-screenshot">
-            <img src="assets/projects/ehs-intel-brief-coverage.webp" alt="Lower part of the same EHS Intel brief, with the coverage list beside the EPA compliance, chemical risk plan and Superfund sections" width="1440" height="1000" loading="lazy" decoding="async">
+            <img src="assets/projects/ehs-intel-brief-coverage.webp" alt="Lower part of the same EHS Intel brief, with the coverage list and data dates beside the EPA compliance, chemical risk plan (RMP), Superfund and industry benchmark sections" width="1440" height="1000" loading="lazy" decoding="async">
             <figcaption>The same brief further down. The Superfund section carries the brief's own warning that the link rests on a name match.</figcaption>
         </figure>
       </section>
@@ -134,7 +134,7 @@
             </div>
             <div class="decision-card">
                 <h3>Source Fidelity</h3>
-                <p>Raw-row style fields and provenance details preserve the path back to source agency records.</p>
+                <p>Each record keeps its agency ID, such as the OSHA activity number, and the brief links to the agency's own page for it.</p>
             </div>
             <div class="decision-card">
                 <h3>Rules Travel With The Tools</h3>
@@ -145,17 +145,17 @@
 
       <section id="s-operations-and-reliability">
         <h2>Operations And Reliability</h2>
-        <p>A timer starts the ingestion pipeline at 03:00 Eastern on a home server. Downloads are capped at 3 MB/s so they share the network politely. Each table loads into a staging copy and swaps in within one short transaction, so a reader never sees a half-loaded table, and every run is written to a ledger. The first full run, on a copy of the database, pulled 5.1 GB of OSHA and EPA registry files and finished in 74 minutes. When briefs slowed to 7.6 to 12.4 seconds after go-live, a query trace showed the name search could not use its index. The fix brought warm briefs back to about 1.2 to 1.4 seconds.</p>
+        <p>A timer starts the ingestion pipeline at 03:00 Eastern on a home server. Downloads are capped at 3 MB/s so they share the network politely. Each table loads into a staging copy and swaps in within one short transaction, so a reader never sees a half-loaded table, and a ledger table records each source's last load. The first full run, on a copy of the database, pulled 5.1 GB of OSHA and EPA registry files and finished in 74 minutes. When briefs slowed to 7.6 to 12.4 seconds after go-live, a query trace showed the name search could not use its index. The fix brought warm briefs back to about 1.2 to 1.4 seconds.</p>
       </section>
 
       <section id="s-running-as-an-mcp-server">
         <h2>Running As An MCP Server</h2>
-        <p>An earlier version had its own Next.js chat interface that streamed tool calls. On 2026-11-24 it was archived, along with the FastAPI endpoints and the server's own model calls. A brief is read inside an AI client anyway, so the tools now plug into that client directly. The change also cut a brief from about 90 KB to between 9 and 17 KB, which leaves the client model room to read all of it. The server runs for personal use on a private tailnet with no public address, and Claude Code and Codex connect to it. On 2026-11-25 the merged code passed 556 server tests and 25 database tests.</p>
+        <p>An earlier version had its own Next.js chat interface that streamed tool calls. On 2026-11-24 it was archived, along with the FastAPI endpoints and the server's own model calls. A brief is read inside an AI client anyway, so the tools now plug into that client directly. The change also cut the brief for the Fairless Hills site above from about 87 KB to about 18 KB, which leaves the client model room to read all of it. The server runs for personal use on a private tailnet with no public address, and Claude Code and Codex connect to it. On 2026-12-24 the running code, committed 2026-12-17, passed 641 server tests and 26 database tests.</p>
       </section>
 
       <section id="s-measured-against-web-search">
         <h2>Measured Against Web Search</h2>
-        <p>To learn whether the tool was worth calling, it was tested on 17 realistic questions, such as an underwriter checking a meat plant or a job seeker checking a store chain. Each answer was compared with what a capable model found with web search alone. In the first round web search won 13 of the 17. The audit traced the losses to specific faults. In one, the brief read citation severity from a column that was empty in almost every row, so willful and repeat red flags never fired. After two rounds of fixes, a strict rescoring by an independent model run gave EHS Intel 9 wins to web search's 6, with one tie and one question neither answered well. Web search still wins on events after the data was loaded, such as new citations and lawsuits. The brief tool now invites the client model to search for those and label them as outside the federal record.</p>
+        <p>To learn whether the tool was worth calling, it was tested on 17 realistic questions, such as an underwriter checking a meat plant or a job seeker checking a store chain. Each answer was compared with what a capable model found with web search alone. In the first round web search won 13 of the 17. The audit traced the losses to specific faults. In one, the brief read citation severity from a column that was empty in almost every row, so willful and repeat red flags never fired. After more rounds of fixes, the latest strict rescoring, on 2026-11-26, gave EHS Intel 14 wins to web search's 3, with no ties. Web search still wins three questions. Each turns on records the database does not hold, such as news of a chemical plant fire, lawsuits, a state air order and a PFAS plant's settlements. The brief tool now invites the client model to search the web for events after the data dates and label them as outside the federal record.</p>
       </section>
     </article>
 
