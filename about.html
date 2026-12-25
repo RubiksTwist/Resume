@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Urbanist:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
 <script src="app.js?v=2" defer></script>
 <script type="application/ld+json">
@@ -51,9 +51,10 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="rail" aria-label="Sections on this page">
-  <ol class="rail__list" style="--n:5; --skip:1">
+  <ol class="rail__list" style="--n:6; --skip:1">
     <li><a class="rail__out" href="index.html"><svg class="rail__arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span class="rail__label">Home</span></a></li>
     <li><a href="#story"><span class="rail__label">About</span></a></li>
+    <li><a href="#experience"><span class="rail__label">Roles</span></a></li>
     <li><a href="#skills"><span class="rail__label">Skills</span></a></li>
     <li><a href="#certs"><span class="rail__label">Certs</span></a></li>
     <li><a href="#contact"><span class="rail__label">Contact</span></a></li>
@@ -68,14 +69,12 @@
         <a class="btn btn--outline back" href="index.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back to home</a>
         <p class="hero__notice mono">About</p>
         <h1 id="about-h"><span class="line"><span>Hi, I'm Alex.</span></span></h1>
-        <p class="hero__lead">I work in identity and access management and in project coordination. I like working with teams to build better products and workflows, and I build software.</p>
+        <p class="hero__lead">I build identity and access systems, run operations, and lead platform projects from requirements to launch.</p>
       </div>
 
       <div class="about__prose">
         <p>The work I like starts with how people do their jobs. I learn the routine, write down who needs access to what, and change the system so the routine takes fewer steps.</p>
-        <p class="about__now"><span class="live-dot" aria-hidden="true"></span>Right now I maintain and extend the operations platform I built for The Dog Institute. I worked with the founder and staff to map how they look up customers, sell packages and take bookings. Then I decided what the platform should do and built it. Account recovery requires proof that the customer owns the email inbox. An old Pike13 record joins a new account only when the verified email matches, and staff must give a reason for each unclear match they settle. Staff tools use role-based access control (RBAC) with four sign-in roles, and the server checks the role on every staff request before it runs it. The migration folded 239,000+ Pike13 records into 2,180 customer records, and Pike13 was retired in November 2026. Card fees were 14.6% of sales in September 2026 on the old processor and are about 3% on Square. I am also building a training app for the institute.</p>
-        <p>I started in identity and access as an IAM SSO intern at Universal Music Group in 2025. I logged 600+ Azure application IDs and updated the ServiceNow records for 600+ applications. I wrote the CyberArk guide for elevated-access requests, which covers about half of the team's PKI and PAM ticket types. With the Application Services and DevOps teams I documented app onboarding and automated secret rotation, which cut onboarding by 4+ engineering hours per application. I presented workflow findings to 300+ staff, including senior leadership.</p>
-        <p>In 2026 I was the operations coordinator on a face-authentication testing program for Google, through Coforge. I ran daily operations, kept the test devices updated, trained engineers on the data-collection steps, and was the contact for quality control, project managers, vendors and facilities. Before that, with Handshake AI, I researched real vulnerabilities to test whether AI models refuse to give out working exploits, and wrote up the findings for reviewers.</p>
+        <p class="about__now"><span class="live-dot" aria-hidden="true"></span>Right now I maintain and extend the operations platform I built for The Dog Institute, and I am building a training app for the institute. The <a href="project-dog-institute.html">case study</a> shows how the platform works.</p>
         <p>I studied at Western Governors University, where I earned a B.S. in Network Engineering and Security in 2025 and an M.S. in Cybersecurity and Information Assurance in 2026. I hold the Microsoft Identity and Access Administrator certification, SC-300. My team placed second in the Pros V Joes CTF at BSides NYC 2025.</p>
         <p>Outside of work I build data products. Each one takes public data that is hard to use and makes it searchable, with a link to the source. They are under <a href="index.html#work">Selected work</a>. Building them is product work: I decide what each one leaves out and check every number before it goes on a page.</p>
       </div>
@@ -92,6 +91,84 @@
           </ul>
         </section>
       </aside>
+    </div>
+  </section>
+
+  <section class="section about-work" id="experience" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">Experience</h2>
+      </div>
+      <ol class="jobs">
+        <li class="job">
+          <div class="job__head">
+            <p class="mono">Aug 2026 - Present, contract</p>
+            <h3>The Dog Institute of Williamsburg</h3>
+            <p>Technical Product Lead, Operations Platform</p>
+          </div>
+          <ul class="job__did">
+            <li>Built the platform that runs the business, with customer and staff portals for sign-in, scheduling, booking, attendance, payments and reporting.</li>
+            <li>Led the cutover off the old booking and payments platform, turning nine years of history and 239,000+ source records into 2,180 clean customer records.</li>
+            <li>Designed the customer identity system: account recovery that requires proof of the email inbox, safe matching of old records to new accounts, and role-based staff access enforced on the server.</li>
+            <li>Audited 15 months of card processor statements and moved payments to Square, taking card fees from 14.6% of sales in September 2026 to about 3%.</li>
+            <li>Found why the payment system was creating duplicate reviews and cut the open queue from 189 to 39.</li>
+            <li>Owned requirements, acceptance testing and release decisions, and directed AI coding agents with human approval on every production database change.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="job__head">
+            <p class="mono">Apr 2026 - Aug 2026, contract</p>
+            <h3>Google via Coforge</h3>
+            <p>Operations Coordinator, Face Authentication Program</p>
+          </div>
+          <ul class="job__did">
+            <li>Ran day-to-day operations for a confidential face-authentication testing program, from device setup and software builds to participant sessions and data collection.</li>
+            <li>Trained engineers on data collection, device setup and access troubleshooting.</li>
+            <li>Kept Android test devices ready for live sessions, flashing new builds and clearing technical blockers on the spot.</li>
+            <li>Verified biometric data for completeness and quality for the teams that train, evaluate and penetration test the authentication models.</li>
+            <li>Coordinated quality control, project managers, vendors and facilities as the program's operations point of contact.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="job__head">
+            <p class="mono">Dec 2025 - Mar 2026, contract</p>
+            <h3>Handshake AI</h3>
+            <p>AI Fellowship, Cybersecurity Expert</p>
+          </div>
+          <ul class="job__did">
+            <li>Red-teamed AI models with adversarial prompts and realistic attack scenarios to test whether they refuse to hand out working exploits.</li>
+            <li>Researched known software vulnerabilities, how they are exploited and what they put at risk, to strengthen AI guardrails.</li>
+            <li>Reproduced identity attacks hands-on, including broken authentication, session, Active Directory and privilege escalation attacks.</li>
+            <li>Trained on the responder's side of those attacks: incident handling, threat hunting and Windows event log analysis.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="job__head">
+            <p class="mono">Jun 2025 - Aug 2025, internship</p>
+            <h3>Universal Music Group</h3>
+            <p>IAM SSO Intern</p>
+          </div>
+          <ul class="job__did">
+            <li>Ran an identity records cleanup for audit readiness, logging 600+ Azure application IDs and updating ServiceNow records for 600+ applications.</li>
+            <li>Wrote the CyberArk guide for elevated-access requests, which covers about half of the team's PKI and privileged access ticket types.</li>
+            <li>Designed the standard service-account request form the team adopted, based on about 90 past requests.</li>
+            <li>Cut onboarding by 4+ engineering hours per application by documenting app onboarding and automated secret rotation with the Application Services and DevOps teams.</li>
+            <li>Presented workflow and user experience findings to 300+ staff, including senior leadership.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="job__head">
+            <p class="mono">Oct 2023 - Dec 2024</p>
+            <h3>Whole Foods Market</h3>
+            <p>E-Commerce Team Member</p>
+          </div>
+          <ul class="job__did">
+            <li>Ran quality control on customer orders at 95%+ accuracy, catching wrong items, correcting inventory errors, and clearing exceptions before orders reached the customer.</li>
+            <li>Resolved customer order issues in real time in a high-volume operation, making the call on substitutions and service requests against tight deadlines.</li>
+            <li>Kept daily e-commerce orders on deadline by working across store and fulfillment teams to clear delays as they came up.</li>
+          </ul>
+        </li>
+      </ol>
     </div>
   </section>
 

@@ -418,7 +418,18 @@ h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
 .about__edu .ledger__list { grid-template-columns: 1fr; }
 .about__edu .ledger__list strong { font-size: 18px; line-height: 1.35; }
 
-/* 2. what I work with: five ruled columns of tags, then the certification ledger */
+/* 2. experience: one ruled row per job, who and when on the left, what I did on the right */
+.about-work { min-height: 0; }
+.job { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px var(--gap); padding: 32px 0 48px; border-top: 1px solid var(--line-strong); }
+.job:last-child { padding-bottom: 0; }
+.job__head { grid-column: 1 / span 4; }
+.job__head .mono { font-size: 13px; color: var(--muted); }
+.job__head h3 { margin: 10px 0 8px; }
+.job__did { grid-column: 6 / span 7; }
+.job__did li { max-width: 62ch; }
+.job__did li + li { margin-top: 14px; }
+
+/* 3. what I work with: five ruled columns of tags, then the certification ledger */
 .about-kit { min-height: 0; }
 .skills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 var(--gap); }
 .skills > div { padding: 16px 0 8px; border-top: 1px solid var(--line-strong); }
@@ -475,6 +486,7 @@ h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
   .about__prose { order: 3; margin-top: 40px; }
   .about__edu { order: 4; width: 100%; margin-top: 48px; }
   .about__edu .ledger__list { grid-template-columns: repeat(2, 1fr); }
+  .job__head, .job__did { grid-column: 1 / -1; }
   .skills { grid-template-columns: repeat(2, 1fr); gap: 24px var(--gap); }
   .about__certs .ledger__list { grid-template-columns: repeat(2, 1fr); }
 }
