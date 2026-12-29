@@ -121,7 +121,7 @@
 
       <section id="s-one-pipeline-per-rescue">
         <h2>One Pipeline Per Rescue</h2>
-        <p>Just Rescues has no single generic connector. Every rescue begins at its own public adoption page and has a tailored collection procedure, expected catalog shape, allowed hosts, pagination behavior, identity checks, request budget, fixtures, and quarantine rules.</p>
+        <p>Just Rescues has no single generic connector. Every rescue begins at its own public adoption page and has a tailored collection procedure, expected catalog shape, allowed hosts, pagination behavior, identity checks, request budget, and fixtures.</p>
         <p>That means the platform can follow the workflow a rescue already maintains: direct plain HTML and rescue-authored JSON; Squarespace, Webflow, Drupal, WordPress, and Wix catalogs; or official embedded systems such as Shelterluv, Petfinder, Adopt-a-Pet, Petstablished/Wagtopia, 24PetConnect, ShelterBuddy, and Adopets. A shared vendor parser can help read a particular technical shape, but it never turns that vendor into an independent source of truth.</p>
         <p>Some rescues list their pets on pages that carry no description. For those rescues, the run also reads each pet's public Petfinder profile or 24PetConnect detail page to get the rescue's own bio. The rescue's catalog alone still decides which pets are listed and available.</p>
       </section>
@@ -129,7 +129,7 @@
       <section id="s-collection-and-publication-flow">
         <h2>Collection and Publication Flow</h2>
         <figure class="diagram-frame">
-            <img src="assets/diagrams/justrescues-flow.svg" alt="Just Rescues collection flow from rescue-owned sites through source-specific checks into a static public catalog, with unusual runs held one night and failed runs kept out" width="1100" height="560" loading="lazy" decoding="async">
+            <img src="assets/diagrams/justrescues-flow.svg" alt="Just Rescues collection flow from rescue-owned sites through source-specific checks into a static public catalog, with empty runs kept out" width="1100" height="560" loading="lazy" decoding="async">
             <figcaption>Different public catalog shapes converge only after rescue-specific checks.</figcaption>
         </figure>
       </section>
@@ -142,8 +142,8 @@
                 <p>Each pipeline starts with the rescue's public adoption experience. Structured platform data is used only within that rescue-specific boundary.</p>
             </div>
             <div class="decision-card">
-                <h3>Fail-Closed Freshness</h3>
-                <p>A failed run publishes nothing. An incomplete or structurally changed run is held one night, and the next complete run decides what publishes. A partial run never removes a pet.</p>
+                <h3>Publish What Loaded</h3>
+                <p>A rescue's list that loaded publishes, even if one pet looks odd or one page would not load. A run that finds no pets publishes nothing, so an empty result never replaces a live list. A pet on a page that was not read stays listed.</p>
             </div>
             <div class="decision-card">
                 <h3>Static Public Delivery</h3>
@@ -162,15 +162,15 @@
             <img src="assets/diagrams/justrescues-architecture.svg" alt="Just Rescues diagram separating private collection operations from the public static website" width="1100" height="560" loading="lazy" decoding="async">
             <figcaption>Collection evidence and operational controls remain private; visitors receive only the approved catalog, freshness context, and direct rescue handoffs.</figcaption>
         </figure>
-        <p>The operator gets a private dashboard for every source. For each rescue it shows the last attempt and last complete publication, requests and bytes against their ceilings, and the reason a run stopped. That reason is reduced to one plain label, such as throttled, public route changed, parser drift, or quarantined. A review queue lets the operator approve, reject or retry a held run, and one button publishes the approved catalog without running collectors. The dashboard listens only on the collection host's loopback address. Tailscale Serve makes it reachable from the operator's private network and nowhere else, and the public site has no link to it.</p>
+        <p>The operator gets a private dashboard for every source. For each rescue it shows the last attempt and last complete publication, requests and bytes against their ceilings, and the reason a run stopped. That reason is reduced to one plain label, such as throttled, public route changed, parser drift, or quarantined. Only a new rescue's first list waits for the next night's run, and a review queue lets the operator approve, reject or retry it sooner. One button publishes the approved catalog without running collectors. The dashboard listens only on the collection host's loopback address. Tailscale Serve makes it reachable from the operator's private network and nowhere else, and the public site has no link to it.</p>
       </section>
 
       <section id="s-reliability-in-a-human-context">
         <h2>Reliability in a Human Context</h2>
         <p>Collection runs within set limits and at a set pace, with source-specific completeness checks and offline fixture replay for safe parser development. Each source is read only from its allowed hosts, within a hard request budget, with images blocked during collection and a global stop switch over every source. A browser page heavier than its byte budget still publishes, with a warning on the run.</p>
-        <p>Before a run can publish, source-level quality gates check it. A run publishes nothing, and the last good catalog stays in place, when the site returns a block or challenge page, when it receives image bytes or a request leaves its allowed hosts, or when a rescue that had pets comes back empty. An unusual run waits one night instead. That covers a sharp swing in pet count, fewer than half of the records passing validation, incomplete pagination, or a changed page structure. The held run hides nothing. The next complete run publishes if it looks routine or agrees in size with the held run.</p>
+        <p>Since December 26, 2026, a rescue's list that loaded always publishes. An odd pet, a count that does not add up, or a sharp swing in pet count is noted on the run and holds nothing back. A catalog page that will not load is tried once more, then skipped, and the pets on it stay listed. If the site throttles the run or returns a challenge page, the run stops reading and publishes what it already read. A run that finds no pets publishes nothing, and the last good list stays in place, except where an empty list is confirmed. A run that receives image bytes publishes nothing either.</p>
         <p>If Petfinder challenges a profile read, the run stops reading profiles and publishes its catalog with the bios it already read. A pet whose profile it did not reach keeps its last bio.</p>
-        <p>A pet that stops appearing changes its public availability only after complete, successful runs confirm it. A failed run does not make a rescue's pets disappear. The rescue gives the final answer on every pet, and the site sends people there for it.</p>
+        <p>A pet that stops appearing changes its public availability only after a run that read every catalog page misses it. After a drop of more than 40% and at least five pets in a rescue's list, a second run has to miss it too. A failed run does not make a rescue's pets disappear. The rescue gives the final answer on every pet, and the site sends people there for it.</p>
       </section>
 
       <section id="s-live-daily-operation">
