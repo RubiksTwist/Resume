@@ -110,7 +110,7 @@
         <h2>Solution</h2>
         <p>Each day has two cases, one per mode, and both change at midnight New York time. SOC Analyst is the easy mode. The culprit is one of 52 groups with a well-known nickname, there is no guess limit, and the score is the number of guesses. Threat Hunter draws from all 178 ATT&amp;CK groups in the game and allows six guesses.</p>
         <p>Each clue rewrites one fact from a published vendor report in plain English, in 170 characters or fewer. Each wrong guess adds a row that compares the guessed group with the culprit on home country, motive, first-seen year, the country it hit most, and targets, and it unlocks the next clue. Threat Hunter rows also show how many tools the two groups share. When the case ends, the game tells what happened and links the report the case came from.</p>
-        <p>The groups come from MITRE ATT&amp;CK, with extra names from the MISP threat-actor galaxy. The cases and victim countries come from <a href="project-optic.html">OPTIC</a>, my vendor threat-research corpus. Each clue keeps the vendor quote it rewrites, and a checker fails any quote that does not appear word for word in its article. I set the puzzle rules: the clues must lead to the answer by deduction, come out a little at a time, and not be too hard. AI drafts each case, and scripts and AI readers check it against those rules. Only an approved case can be scheduled, and 207 cases are approved.</p>
+        <p>The groups come from MITRE ATT&amp;CK, with extra names from the MISP threat-actor galaxy. The cases and victim countries come from <a href="project-optic.html">OPTIC</a>, my vendor threat-research corpus. Each clue keeps the vendor quote it rewrites, and a checker fails any quote that does not appear word for word in its article. I set the puzzle rules: the clues must lead to the answer by deduction, come out a little at a time, and not be too hard. AI drafts each case, and scripts and AI readers check it against those rules. Only an approved case can be scheduled, and 265 cases are approved.</p>
       </section>
 
       <section id="s-request-flow">
@@ -135,11 +135,11 @@
             </div>
             <div class="decision-card">
                 <h3>Clue Order Is Measured</h3>
-                <p>In SOC Analyst, the two opening clues never give away the country, and together they leave 20 or fewer suspects. Before this rule, the opening clues left a median of 28 suspects. Across the 102 approved SOC Analyst cases, the median is now 12.</p>
+                <p>In SOC Analyst, the two opening clues never give away the country, and together they leave 20 or fewer suspects. Before this rule, the opening clues left a median of 28 suspects. Across the 133 approved SOC Analyst cases, the median is now 11.</p>
             </div>
             <div class="decision-card">
                 <h3>Simulated Players Set the Difficulty</h3>
-                <p>In the repo's simulation on the 207 approved cases, a newcomer who reads the board averages 2.3 guesses in SOC Analyst and wins 80% of Threat Hunter games. A player who only taps the suspect list wins 31%.</p>
+                <p>In the repo's simulation on the 265 approved cases, a newcomer who reads the board averages 2.3 guesses in SOC Analyst and wins 77% of Threat Hunter games. A player who only taps the suspect list wins 32%.</p>
             </div>
             <div class="decision-card">
                 <h3>Blind Playtests Found the Bugs</h3>
@@ -155,14 +155,14 @@
       <section id="s-live-behavior">
         <h2>Live Behavior</h2>
         <p>The server picks the day in New York time. A guess for any other day returns 409, and future days are never served, so changing a device's clock does not unlock tomorrow's case. Unknown groups, repeated guesses, and more guesses than the mode allows return 400.</p>
-        <p>The scheduler extends the schedule as far as the approved cases allow. It never repeats a culprit within 14 days in the same mode, and the two modes never share a culprit on the same day. On December 24, 2026, the schedule ran to February 28, 2027. Publishing new answers fails unless every scheduled case is approved and the schedule covers at least 60 days, and the deploy checks the bundle again.</p>
+        <p>The scheduler plans a year ahead. Each approved case plays once, and when new ones run out, the case played longest ago repeats. It never repeats a culprit within 14 days in the same mode, and the two modes never share a culprit on the same day. On December 29, 2026, there were new cases through April 2, 2027. Publishing new answers fails unless every scheduled case is approved, and warns when fewer than 60 days of new cases are left. The deploy checks the bundle again.</p>
         <p>The game site has a sitemap. Its home page has a canonical URL, a share card, structured data, and an About section below the board that explains the two modes in plain text. Plain http and www.threatdle.com redirect to https://threatdle.com.</p>
       </section>
 
       <section id="s-gameplay-boundary">
         <h2>Gameplay Boundary</h2>
         <p>The browser gets a trimmed list of groups without the tools each one uses, and only the clues shown so far. The culprit, the full clue list, and the story arrive only when the case ends.</p>
-        <p>The deploy job fetches the answer bundle from R2 through the Cloudflare API, checks it against an optional SHA-256 pin, and bundles it into the Worker code. It is never a static file the browser can request. On a public checkout on December 24, 2026, 48 unit tests for the rules, API, scheduler, case checks, D1 store, and export passed. Four more, for the suspect tracker, need the private case file, which a public checkout does not have.</p>
+        <p>The deploy job fetches the answer bundle from R2 through the Cloudflare API, checks it against an optional SHA-256 pin, and bundles it into the Worker code. It is never a static file the browser can request. On a public checkout on December 29, 2026, 61 unit tests for the rules, API, scheduler, case checks, D1 store, and export passed. Four more, for the suspect tracker, need the private case file, which a public checkout does not have.</p>
       </section>
     </article>
 
