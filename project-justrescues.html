@@ -85,15 +85,15 @@
       <h2>Screenshots</h2>
       <div class="screenshot-grid">
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/justrescues-home.webp" style="view-transition-name: shot-justrescues" alt="Just Rescues homepage in its holiday colors, reading Rescue Furry Friends Across New York on a gold ornament, with a search bar for breed, species, age, size and gender, a row of shortcuts that starts with Cats and Kittens, and a count of 2,566 pets" width="1440" height="1000" decoding="async" fetchpriority="high">
-              <figcaption>The homepage on December 24, 2026. A search starts from breed, species, age, size or gender across every listed rescue.</figcaption>
+              <img src="assets/projects/justrescues-home.webp" style="view-transition-name: shot-justrescues" alt="Just Rescues homepage, reading Rescue Furry Friends Across New York under a small Statue of Liberty, with a photo of a featured dog, a search bar for breed, species, age, size and gender, a row of shortcuts that starts with Cats and Kittens, and a count of 2,533 pets" width="1440" height="1000" decoding="async" fetchpriority="high">
+              <figcaption>The homepage on December 29, 2026. A search starts from breed, species, age, size or gender across every listed rescue.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/justrescues-results.webp" alt="Search results filtered to cats and kittens, showing 128 cats as cards with a photo, the rescue's name, traits and an Updated yesterday label" width="1440" height="1000" loading="lazy" decoding="async">
-              <figcaption>A search for kittens on December 24, 2026. Each card names its rescue and says when the listing was last updated.</figcaption>
+              <img src="assets/projects/justrescues-results.webp" alt="Search results filtered to cats and kittens, showing 138 cats as cards with a photo, the rescue's name, traits and an Updated today label" width="1440" height="1000" loading="lazy" decoding="async">
+              <figcaption>A search for kittens on December 29, 2026. Each card names its rescue and says when the listing was last updated.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
-              <img src="assets/projects/justrescues-pet-detail.webp" alt="A kitten's page with the rescue's photo, a notice reading Listed as available, last checked December 23, 2026, buttons to confirm availability and apply or view the original listing, the kitten's facts, and the start of the rescue's description" width="1440" height="1000" loading="lazy" decoding="async">
+              <img src="assets/projects/justrescues-pet-detail.webp" alt="A kitten's page with the rescue's photo, a notice reading Listed as available, last checked December 29, 2026, buttons to confirm availability and apply or view the original listing, the kitten's facts, and the start of the rescue's description" width="1440" height="1000" loading="lazy" decoding="async">
               <figcaption>Every pet page says when the listing was last checked and sends the adopter to the rescue to confirm and apply. Just Rescues takes no applications.</figcaption>
           </figure>
           <figure class="screenshot-frame product-screenshot">
@@ -115,7 +115,7 @@
         <h2>Solution</h2>
         <p>Just Rescues publishes one searchable catalog of adoptable dogs and cats from rescues that have been reviewed. Visitors filter by breed, species, age, size and sex, see which rescue lists each pet and when it was last checked, and go to the rescue's own listing or application to confirm and apply.</p>
         <p>Cats joined the catalog on November 25, 2026. Each pet now carries its species from collection through to the public site, and rescues that list cats publish them next to their dogs. The homepage shortcuts start with Cats and Kittens.</p>
-        <p>Every pet page shows when the listing was last checked, such as "Last checked December 23, 2026," and marks the description as provided by the rescue. Visitors can save pets to a favorites list that stays in their own browser, so the site needs no accounts.</p>
+        <p>Every pet page shows when the listing was last checked, such as "Last checked December 29, 2026," and marks the description as provided by the rescue. Visitors can save pets to a favorites list that stays in their own browser, so the site needs no accounts.</p>
         <p>Every public page carries structured data for search engines. After each release, the site tells IndexNow which pages changed in ways a search engine would index.</p>
       </section>
 
@@ -170,14 +170,14 @@
         <p>Collection runs within set limits and at a set pace, with source-specific completeness checks and offline fixture replay for safe parser development. Each source is read only from its allowed hosts, within a hard request budget, with images blocked during collection and a global stop switch over every source. A browser page heavier than its byte budget still publishes, with a warning on the run.</p>
         <p>Since December 26, 2026, a rescue's list that loaded always publishes. An odd pet, a count that does not add up, or a sharp swing in pet count is noted on the run and holds nothing back. A catalog page that will not load is tried once more, then skipped, and the pets on it stay listed. If the site throttles the run or returns a challenge page, the run stops reading and publishes what it already read. A run that finds no pets publishes nothing, and the last good list stays in place, except where an empty list is confirmed. A run that receives image bytes publishes nothing either.</p>
         <p>If Petfinder challenges a profile read, the run stops reading profiles and publishes its catalog with the bios it already read. A pet whose profile it did not reach keeps its last bio.</p>
-        <p>A pet that stops appearing changes its public availability only after a run that read every catalog page misses it. After a drop of more than 40% and at least five pets in a rescue's list, a second run has to miss it too. A failed run does not make a rescue's pets disappear. The rescue gives the final answer on every pet, and the site sends people there for it.</p>
+        <p>A pet that stops appearing changes its public availability only after a run that read every catalog page misses it. After a drop of more than 40% and at least five pets in a rescue's list, or when the list's pages do not add up, a second run has to miss it too. A failed run does not make a rescue's pets disappear. The rescue gives the final answer on every pet, and the site sends people there for it.</p>
       </section>
 
       <section id="s-live-daily-operation">
         <h2>Live Daily Operation</h2>
         <p>Since November 23, 2026, a dedicated Linux host collects every day at midnight and publishes a site release at noon (Eastern) under systemd timers. The dispatcher paces sources through the day and resumes the same batch after a restart. It retries a transient failure once after a 30-minute cool-down, but never retries rate limits, access denials, connector drift, or quarantines. It also closes runs left open by a collector that died.</p>
         <p>Each release goes to the public GitHub repository and, since December 18, 2026, to the Cloudflare Worker that serves the site. A release counts as done only once the Worker serves it. At 12:30 PM, a check emails the operator about any rescue that has stopped publishing or has lost descriptions it had. At 3 PM, a compressed copy of the catalog database goes to Google Drive with a checksum.</p>
-        <p>The release published on December 23, 2026 lists 41 rescues and 2,566 pets, 1,649 dogs and 917 cats, with 7,535 pet pages. On December 24, 2026, 675 of the collection codebase's 676 tests passed on Linux. The one failure is a browser test that still expects the pet page title used before December 18.</p>
+        <p>The release published on the morning of December 29, 2026 lists 41 rescues and 2,533 pets, 1,618 dogs and 915 cats, with 7,802 pet pages. That day, all 983 of the collection codebase's tests passed on Linux.</p>
       </section>
     </article>
 
